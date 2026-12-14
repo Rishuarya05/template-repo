@@ -1,0 +1,109 @@
+<?php
+/**
+ * Global bootstrap
+ * Include this at the top of every page:  require_once __DIR__ . '/../config/config.php';
+ */
+
+// One clock for the whole app: PHP and MySQL (see config/db.php) both use Indian Standard Time,
+// so link expiry, return windows and order dates agree no matter how the server is configured.
+date_default_timezone_set('Asia/Kolkata');
+
+// ---- Paths ----
+define('ROOT_PATH', dirname(__DIR__)); // filesystem root of the app
+
+// ---- Environment: development on your computer, production on the live server ----
+$agEnv  = is_file(__DIR__ . '/environment.php') ? (array)require __DIR__ . '/environment.php' : [];
+$agHost = strtolower(preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? '')));
+$agMode = $agEnv['mode'] ?? 'auto';
+if ($agMode === 'auto') {
+    $agLocal = PHP_SAPI === 'cli' || $agHost === '' || in_array($agHost, ['localhost', '127.0.0.1', '::1', '[::1]'], true)
+            || preg_match('/\.(test|local|localhost)$/', $agHost);
+    $agMode = $agLocal ? 'development' : 'production';
+}
+define('APP_ENV', $agMode === 'production' ? 'production' : 'development');
+define('APP_DEBUG', APP_ENV === 'development');
+define('APP_HTTPS', (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off')
+    || ($_SERVER['SERVER_PORT'] ?? '') === '443'
+    || strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https');
+
+// Errors: on screen while developing; hidden from visitors (and written to logs/php-errors.log) when live.
+error_reporting(E_ALL);
+ini_set('display_errors', APP_DEBUG ? '1' : '0');
+ini_set('log_errors', '1');
+ini_set('error_log', ROOT_PATH . '/logs/php-errors.log');
+
+if (PHP_SAPI !== 'cli') {
+    // Live site: always HTTPS (customer details and payments must never travel unencrypted).
+    if (APP_ENV === 'production' && !APP_HTTPS && ($agEnv['force_https'] ?? true) && $agHost !== '') {
+        header('Location: https://' . $_SERVER['HTTP_HOST'] . ($_SERVER['REQUEST_URI'] ?? '/'), true, 301);
+        exit;
+    }
+    // Browser security headers
+    if (!headers_sent()) {
+        header('X-Content-Type-Options: nosniff');
+        header('X-Frame-Options: SAMEORIGIN');
+        header("Content-Security-Policy: frame-ancestors 'self'");
+        header('Referrer-Policy: strict-origin-when-cross-origin');
+        header('Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()');
+        if (APP_ENV === 'production' && APP_HTTPS) { header('Strict-Transport-Security: max-age=31536000'); }
+        header_remove('X-Powered-By');
+    }
+    // Live site: a crash shows a calm page instead of a blank screen or technical details.
+    if (!APP_DEBUG) {
+        register_shutdown_function(function () {
+            $err = error_get_last();
+            if ($err && in_array($err['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR], true)) {
+                if (!headers_sent()) { http_response_code(500); header('Content-Type: text/html; charset=utf-8'); }
+                // The crash may have happened before the settings were readable, so the name is optional here.
+                $brand = '';
+                try { if (function_exists('store_name') && isset($GLOBALS['pdo'])) { $brand = htmlspecialchars(store_name(), ENT_QUOTES, 'UTF-8'); } } catch (Throwable $e) {}
+                echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>We\'ll be right back</title>'
+                   . '<body style="margin:0;background:#F3F7F4"><div style="font-family:Arial,sans-serif;max-width:520px;margin:12vh auto;padding:0 24px;color:#14231D">'
+                   . ($brand !== '' ? '<div style="font-family:Georgia,serif;font-weight:bold;font-size:30px;color:#0E3B2E">' . $brand . '</div>' : '')
+                   . '<h1 style="font-family:Georgia,serif;font-size:30px;margin:28px 0 10px;color:#0E3B2E">Something went wrong on our side</h1>'
+                   . '<p style="color:#55675F;line-height:1.6">Please refresh the page in a moment. If it keeps happening, write to us. Your bag is saved.</p>'
+                   . '<p><a href="/" style="display:inline-block;margin-top:14px;padding:13px 26px;background:#C8195F;color:#fff;text-decoration:none;font-weight:bold">Back to the store</a></p></div></body>';
+            }
+        });
+    }
+}
+
+// ---- Session: one cookie, protected from scripts and other sites ----
+if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
+    session_name('XYSESSID');   // its own cookie, so another store on the same localhost never shares a login
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path'     => '/',
+        'secure'   => APP_HTTPS,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    session_start();
+}
+
+// Derive the web base path (e.g. "/the store name") from document root.
+if (!defined('BASE_URL')) {
+    $docRoot = isset($_SERVER['DOCUMENT_ROOT'])
+        ? rtrim(str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT']), '/')
+        : '';
+    $appRoot = str_replace('\\', '/', ROOT_PATH);
+    $base = $docRoot && strpos($appRoot, $docRoot) === 0
+        ? substr($appRoot, strlen($docRoot))
+        : '/' . basename(ROOT_PATH);
+    define('BASE_URL', $base === '' ? '/' : $base);
+}
+
+// ---- Site constants ----
+define('SITE_TAGLINE', 'Six yards, chosen well');
+define('CURRENCY', '₹');
+
+// ---- Core includes ----
+require_once __DIR__ . '/db.php';
+require_once ROOT_PATH . '/includes/functions.php';
+define('SITE_NAME', store_name());   // Admin → Settings → Website → Store name ("XYZ" until it is set)
+require_once ROOT_PATH . '/includes/mailer.php';
+require_once ROOT_PATH . '/includes/account.php';
+require_once ROOT_PATH . '/includes/reviews.php';
+require_once ROOT_PATH . '/includes/automation.php';   // event hooks + scheduled jobs (see Admin → Settings → Automation)

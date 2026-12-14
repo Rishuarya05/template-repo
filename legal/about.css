@@ -1,0 +1,21 @@
+/* =====================================================
+   Our Story (legal/about.php): one column of text beside a stepped column of photos
+   ===================================================== */
+.story { padding-block: 40px 60px; }
+.story-grid { display: grid; gap: 40px; }
+.story-lead { font-size: clamp(1.35rem, 5.4vw, 1.9rem); font-weight: 500; line-height: 1.3; color: var(--maroon); max-width: 24em; }
+.story-copy h2 { font-size: clamp(1.8rem, 6vw, 2.5rem); margin: 38px 0 12px; }
+.story-copy p:not(.story-lead) { font-size: 17px; line-height: 1.7; max-width: 60ch; margin-bottom: 12px; }
+.story-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.story-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+.story-pic { display: block; }
+.story-pic img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+.sp-2 { margin-top: 44px; }
+.sp-3 { display: none; }
+@media (min-width: 900px) {
+    .story { padding-block: 84px 110px; }
+    .story-grid { grid-template-columns: 1.1fr 1fr; gap: 90px; align-items: start; }
+    .story-pics { gap: 18px; }
+    .sp-2 { margin-top: 110px; }
+    .sp-3 { display: block; }
+}
