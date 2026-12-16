@@ -246,21 +246,20 @@ function send_mail(string $toEmail, string $toName, string $subject, string $htm
 function mail_layout(string $heading, string $bodyHtml, string $ctaLabel = '', string $ctaUrl = ''): string {
     $cta = '';
     if ($ctaLabel !== '' && $ctaUrl !== '') {
-        $cta = '<p style="margin:28px 0 8px;text-align:center;"><a href="' . e($ctaUrl) . '" style="display:inline-block;background:#114A3A;color:#FFFFFF;text-decoration:none;font-weight:600;letter-spacing:.06em;padding:14px 30px;border-radius:999px;font-family:Arial,sans-serif;font-size:14px;">' . e($ctaLabel) . '</a></p>'
-             . '<p style="margin:14px 0 0;font-size:12px;color:#678075;text-align:center;word-break:break-all;">Or paste this link into your browser:<br><a href="' . e($ctaUrl) . '" style="color:#CA326F;">' . e($ctaUrl) . '</a></p>';
+        $cta = '<p style="margin:28px 0 8px;text-align:center;"><a href="' . e($ctaUrl) . '" style="display:inline-block;background:#4A1E40;color:#FFFFFF;text-decoration:none;font-weight:600;padding:14px 30px;border-radius:5px;font-family:Arial,sans-serif;font-size:14px;">' . e($ctaLabel) . '</a></p>'
+             . '<p style="margin:14px 0 0;font-size:12px;color:#71666E;text-align:center;word-break:break-all;">Or paste this link into your browser:<br><a href="' . e($ctaUrl) . '" style="color:#2B1F28;">' . e($ctaUrl) . '</a></p>';
     }
-    return '<!DOCTYPE html><html><body style="margin:0;padding:0;background:#E5EDE9;">'
-         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E5EDE9;padding:28px 12px;"><tr><td align="center">'
-         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#F2F7F5;border-radius:18px;overflow:hidden;border:1px solid #D1DED8;">'
-         . '<tr><td style="background:#114A3A;padding:26px 28px;text-align:center;">'
-         . '<div style="font-family:Georgia,serif;font-size:28px;color:#FFFFFF;">' . e(store_name()) . '</div>'
-         . '<div style="font-family:Arial,sans-serif;font-size:10px;letter-spacing:.32em;color:#D9BC82;text-transform:uppercase;margin-top:4px;">' . e(SITE_TAGLINE) . '</div>'
+    return '<!DOCTYPE html><html><body style="margin:0;padding:0;background:#F8F5F6;">'
+         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8F5F6;padding:28px 12px;"><tr><td align="center">'
+         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border-radius:8px;overflow:hidden;border:1px solid #DDD2DA;">'
+         . '<tr><td style="background:#FFFFFF;padding:26px 28px 18px;text-align:center;border-bottom:1px solid #E9E2E6;">'
+         . '<div style="font-family:Georgia,serif;font-size:26px;color:#2B1F28;">' . e(store_name()) . '</div>'
+         . '<div style="font-family:Arial,sans-serif;font-size:12px;color:#71666E;margin-top:4px;">' . e(SITE_TAGLINE) . '</div>'
          . '</td></tr>'
-         . '<tr><td style="height:4px;background-color:#C7A156;"></td></tr>'
-         . '<tr><td style="padding:30px 30px 34px;font-family:Arial,sans-serif;color:#0E261F;font-size:15px;line-height:1.6;">'
-         . '<h1 style="margin:0 0 14px;font-family:Georgia,serif;font-weight:normal;color:#114A3A;font-size:26px;">' . e($heading) . '</h1>'
+         . '<tr><td style="padding:30px 30px 34px;font-family:Arial,sans-serif;color:#2B1F28;font-size:15px;line-height:1.6;">'
+         . '<h1 style="margin:0 0 14px;font-family:Georgia,serif;font-weight:normal;color:#2B1F28;font-size:26px;">' . e($heading) . '</h1>'
          . $bodyHtml . $cta
          . '</td></tr>'
-         . '<tr><td style="padding:18px 30px;background:#E5EDE9;font-family:Arial,sans-serif;font-size:11.5px;color:#678075;text-align:center;">'
+         . '<tr><td style="padding:18px 30px;background:#F8F5F6;font-family:Arial,sans-serif;font-size:11.5px;color:#71666E;text-align:center;">'
          . e(store_name()) . ' · Handpicked premium sarees</td></tr></table></td></tr></table></body></html>';
 }

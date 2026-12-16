@@ -26,7 +26,7 @@ $detailUrl = url('products/product-details.php?id=' . (int)$it['id']);
             <span class="now"><?= money($it['selling_price']) ?></span>
             <?php if ($it['mrp'] > $it['selling_price']): $op = discount_pct($it['mrp'], $it['selling_price']); ?>
                 <span class="mrp"><?= money($it['mrp']) ?></span>
-                <?php if ($op > 0): ?><span class="off">(<?= $op ?>% OFF)</span><?php endif; ?>
+                <?php if ($op > 0): ?><span class="off"><?= $op ?>% off</span><?php endif; ?>
             <?php endif; ?>
         </div>
 

@@ -59,42 +59,42 @@ $isCod = ($payment['payment_gateway'] ?? '') === 'cod';
     <script src="<?= asset('js/no-zoom.js') ?>" defer></script>
 <meta name="robots" content="noindex">
 <title>Invoice <?= e($order['order_number']) ?> — <?= e($seller) ?></title>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..700&family=Rozha+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Gilda+Display&display=swap" rel="stylesheet">
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Anek Latin', Arial, sans-serif; color: #0E261F; background: #E5EDE9; font-size: 13.5px; line-height: 1.55; padding: 24px 12px; }
-    .sheet { max-width: 820px; margin: 0 auto; background: #fff; border-radius: 3px; overflow: hidden;  }
-    .top { background: #0E3B2E; color: #fff; padding: 26px 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
-    .brand { font-family: 'Rozha One', Georgia, serif; font-size: 34px; line-height: 1; }
-    .brand em { color: #D9BC82; }
-    .tag { font-size: 12px; color: #D9BC82; margin-top: 6px; }
+    body { font-family: 'Figtree', Arial, sans-serif; color: #2B1F28; background: #ECE6EA; font-size: 13.5px; line-height: 1.55; padding: 24px 12px; }
+    .sheet { max-width: 820px; margin: 0 auto; background: #fff; border-radius: 6px; overflow: hidden; }
+    .top { color: #2B1F28; padding: 28px 32px 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    .brand { font-family: 'Gilda Display', Georgia, serif; font-size: 27px; line-height: 1.15; }
+    .brand em { color: #E6CFA4; }
+    .tag { font-size: 12px; color: #71666E; margin-top: 4px; }
     .doc { text-align: right; }
-    .doc h1 { font-weight: 400; font-family: 'Rozha One', Georgia, serif; font-weight: 400; font-size: 26px; }
-    .doc p { color: #E1EAE6; font-size: 12.5px; }
-    .gold { height: 14px; background: conic-gradient(from -28deg at 50% 100%, #0E3B2E 56deg, transparent 0) 0 0 / 14px 13px repeat-x; }
+    .doc h1 { font-weight: 400; font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: 21px; }
+    .doc p { color: #71666E; font-size: 12.5px; }
+    .gold { height: 1px; margin: 0 32px; background: #E1D8DE; }
     .body { padding: 28px 32px 32px; }
     .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; margin-bottom: 24px; }
-    .cols h3 { : #CA326F; margin-bottom: 6px; }
+    .cols h3 { color: #2B1F28; margin-bottom: 6px; }
     table { width: 100%; border-collapse: collapse; }
-    th { text-align: left; font-size: 11px; color: #678075; border-bottom: 2px solid #D7E2DD; padding: 8px 6px; }
-    td { padding: 10px 6px; border-bottom: 1px solid #DFE8E4; vertical-align: top; }
+    th { text-align: left; font-size: 11px; color: #71666E; border-bottom: 2px solid #E1D8DE; padding: 8px 6px; }
+    td { padding: 10px 6px; border-bottom: 1px solid #E8DFE5; vertical-align: top; }
     .num { text-align: right; white-space: nowrap; }
-    .muted { color: #678075; }
+    .muted { color: #71666E; }
     .totals { margin-left: auto; width: min(320px, 100%); margin-top: 16px; }
     .totals div { display: flex; justify-content: space-between; padding: 5px 0; }
-    .totals .grand { border-top: 2px solid #0E3B2E; margin-top: 6px; padding-top: 10px; font-weight: 600; color: #0E3B2E; font-size: 16px; }
+    .totals .grand { border-top: 2px solid #4A1E40; margin-top: 6px; padding-top: 10px; font-weight: 600; color: #2B1F28; font-size: 16px; }
     .green { color: #1E874B; }
-    .foot { margin-top: 26px; padding-top: 16px; border-top: 1px dashed #D1DED8; font-size: 12px; color: #678075; }
+    .foot { margin-top: 26px; padding-top: 16px; border-top: 1px dashed #DDD2DA; font-size: 12px; color: #71666E; }
     .actions { max-width: 820px; margin: 0 auto 14px; display: flex; gap: 10px; justify-content: flex-end; }
-    .actions button, .actions a { font: inherit; font-weight: 600; font-size: 13px; padding: 10px 18px; border-radius: 3px; border: 0; cursor: pointer; text-decoration: none; }
-    .actions button { background: #0E3B2E; color: #fff; }
-    .actions a { background: #fff; color: #0E3B2E; border: 1px solid #D1DED8; }
-    @media (max-width: 560px) { .doc { text-align: left; } .top { align-items: flex-start; flex-direction: column; padding: 22px; } .body { padding: 24px 18px; } }
+    .actions button, .actions a { font: inherit; font-weight: 600; font-size: 13px; padding: 10px 18px; border-radius: 5px; border: 0; cursor: pointer; text-decoration: none; }
+    .actions button { background: #4A1E40; color: #fff; }
+    .actions a { background: #fff; color: #2B1F28; border: 1px solid #DDD2DA; }
+    @media (max-width: 560px) { .doc { text-align: left; } .top { align-items: flex-start; flex-direction: column; padding: 22px 18px; } .gold { margin: 0 18px; } .body { padding: 24px 18px; } }
     @media print {
         body { background: #fff; padding: 0; }
         .sheet { box-shadow: none; border-radius: 0; }
         .actions { display: none; }
-        .top, .gold { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .top, .gold { height: 1px; margin: 0 32px; background: #E1D8DE; }
     }
 </style>
 </head>

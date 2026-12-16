@@ -1,5 +1,5 @@
 <?php
-/** Admin: Categories (photo is used by the homepage shelf "Find your kind of saree" and the Sarees menu). */
+/** Admin: Categories (photo is used by the homepage row "Find your kind of saree" and the Sarees menu). */
 require_once __DIR__ . '/../../config/config.php';
 require_once ROOT_PATH . '/includes/auth.php';
 require_admin();
@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } else {
                     db()->prepare("INSERT INTO categories (name, slug, description, image_url, status, sort_order) VALUES (?,?,?,?,?,?)")
                         ->execute([$name, unique_slug($name, 'categories'), $desc ?: null, $photo, $status, $sort]);
-                    $_SESSION['admin_flash'] = ['ok', "Category “{$name}” added" . ($status === 'active' ? ' — it now appears on the homepage shelf and in the menu.' : ' (hidden).')];
+                    $_SESSION['admin_flash'] = ['ok', "Category “{$name}” added" . ($status === 'active' ? ' — it now appears on the homepage and in the menu.' : ' (hidden).')];
                 }
                 redirect('admin/categories/manage-categories.php');
             } elseif ($photo) { drop_category_photo($photo); }
@@ -75,23 +75,22 @@ $cats = db()->query(
        FROM categories c ORDER BY sort_order, id"
 )->fetchAll();
 $fv = fn($k, $d = '') => $_SERVER['REQUEST_METHOD'] === 'POST' ? (string)($_POST[$k] ?? $d) : (string)($editing[$k] ?? $d);
-// Photo framer (admin.js): the photo is framed as an upright photo (3:4) before upload. The shelf shows it as a tall strip that opens on hover; phones show a wide strip of its upper part.
+// Photo framer (admin.js): the photo is framed as an upright photo (3:4) before upload. The homepage shows exactly this shape, on computers and phones.
 $cropCfg = [
     'ratio' => 0.75, 'max' => PHOTO_MAX_CATEGORY,
     'title' => 'Frame the category photo',
     'previews' => [
-        ['kind' => 'shelf', 'label' => 'Shelf, closed', 'ratio' => 0.38, 'width' => 76, 'py' => 0.25],
-        ['kind' => 'shelf', 'label' => 'Shelf, open', 'ratio' => 0.78, 'width' => 156, 'py' => 0.25],
-        ['kind' => 'shelf', 'label' => 'On a phone', 'ratio' => 1.72, 'width' => 165, 'py' => 0.25],
+        ['kind' => 'shelf', 'label' => 'On a computer', 'ratio' => 0.75, 'width' => 132],
+        ['kind' => 'shelf', 'label' => 'On a phone', 'ratio' => 0.75, 'width' => 90],
     ],
 ];
 
 $admin_title      = 'Categories';
 $admin_active     = 'categories';
-$admin_subtitle   = 'Live categories stand on the homepage shelf (“Find your kind of saree”) and in the Sarees menu, in sort order.';
+$admin_subtitle   = 'Live categories show on the homepage (“Find your kind of saree”) and in the Sarees menu, in sort order.';
 $admin_breadcrumb = [['Dashboard', url('admin/dashboard.php')], ['Products', url('admin/products/manage-products.php')], ['Categories', null]];
 $admin_help = [
-    ['image', 'Choose a photo, then <b>drag and zoom it in the frame</b>. Keep the saree in the middle: the shelf shows a narrow strip until someone points at it. A saved photo can be re-framed with <b>Adjust this photo</b>.'],
+    ['image', 'Choose a photo, then <b>drag and zoom it in the frame</b>. The frame is exactly what the homepage shows. A saved photo can be re-framed with <b>Adjust this photo</b>.'],
     ['settings', '<b>Sort order</b> decides the order on the homepage and in the Shop menu (lower first).'],
     ['eye', 'Hidden categories disappear from the store; their sarees stay in the catalogue.'],
 ];
@@ -141,7 +140,7 @@ require_once ROOT_PATH . '/includes/admin-header.php';
                     </div>
                 <?php endif; ?>
                 <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="file-input" data-compress="<?= PHOTO_MAX_CATEGORY ?>" data-crop="<?= e(json_encode($cropCfg)) ?>">
-                <small class="hint">After choosing a photo you can drag and zoom it in an upright frame and see it on the shelf. Without a photo the store shows a woven pattern.</small>
+                <small class="hint">After choosing a photo you can drag and zoom it in an upright frame and see how the homepage will show it, inside an arched doorway. Without a photo the store shows a simple drawing.</small>
             </div>
             <div class="form-actions" style="margin-top:16px;"><button class="btn btn-primary"><?= aico('check', 16) ?> <?= $editing ? 'Save category' : 'Add category' ?></button></div>
         </form>

@@ -19,7 +19,7 @@
 .oc-head { display: flex; gap: 14px; }
 .oc-thumb {
     width: 76px; height: 96px; flex: 0 0 auto;
-    object-fit: cover; border-radius: 3px; background: var(--cream-2);
+    object-fit: cover; border-radius: 5px; background: var(--cream-2);
 }
 .oc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
 
@@ -48,7 +48,7 @@
     margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); flex-wrap: wrap;
 }
 .oc-date { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
-.oc-date svg { width: 15px; height: 15px; color: var(--rose-gold); flex: 0 0 auto; }
+.oc-date svg { width: 15px; height: 15px; color: var(--maroon); flex: 0 0 auto; }
 .oc-cta { display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* ---------- Need-help banner ---------- */
@@ -59,7 +59,7 @@
     padding: 16px 18px; margin-top: 18px; flex-wrap: wrap;
 }
 .help-banner .hb-txt { display: flex; flex-direction: column; }
-.help-banner .hb-txt strong { font-family: var(--font-body); font-size: 1.15rem; color: var(--maroon); font-weight: 600; }
+.help-banner .hb-txt strong { font-family: var(--font-display); font-size: 1.1rem; color: var(--maroon); font-weight: 400; }
 .help-banner .hb-txt span { font-size: 13px; color: var(--muted); }
 .help-banner .btn-wa svg { width: 17px; height: 17px; fill: #fff; }
 

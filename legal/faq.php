@@ -40,11 +40,11 @@ $legal_sub   = 'Quick answers about orders, delivery, payments and returns';
 require __DIR__ . '/_header.php';
 ?>
 <style>
-.faq-group h2 { margin-top: 26px; }
+.legal-body .faq-group h2 { margin: 28px 0 4px; }
 .faq-item { border-bottom: 1px solid var(--line); }
 .faq-item summary { list-style: none; display: flex; justify-content: space-between; gap: 14px; padding: 14px 2px; cursor: pointer; font-weight: 500; font-size: 15px; color: var(--ink); }
 .faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after { content: "+"; color: var(--rose-gold); font-size: 20px; line-height: 1; transition: transform .25s; }
+.faq-item summary::after { content: "+"; color: var(--maroon); font-size: 20px; line-height: 1; transition: transform .25s; }
 .faq-item[open] summary::after { transform: rotate(45deg); }
 .faq-item p { margin: 0 0 14px; }
 </style>

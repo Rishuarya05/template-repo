@@ -56,7 +56,7 @@ function home_best_products(): array {
     return home_best_auto();
 }
 
-/* ---- The Wedding Trunk (three photos that fan out) ---- */
+/* ---- The Wedding Trunk (three photos) ---- */
 
 /** Automatic: Featured sarees first, then Wedding Sarees, newest first ($skip = product ids already shown). */
 function home_bridal_auto(int $limit = 3, array $skip = []): array {
@@ -212,4 +212,26 @@ function home_videos(): array {
 function drop_video_file(string $p): void {
     $p = video_rel_path($p);
     if ($p !== '' && is_file(ROOT_PATH . '/' . $p)) { @unlink(ROOT_PATH . '/' . $p); }
+}
+
+/* ---- The hero: the cloth that flows through the doorway takes the colour of the saree shown ---- */
+
+/** A deep silk colour for a saree, from the first colour word in its colour / name ("Dusty Rose", "Teal & Navy"…). */
+function saree_tone(string $text): string {
+    static $tones = [
+        'dusty rose' => '#A8566F', 'rose pink' => '#BC4C72', 'baby pink' => '#C9718A', 'hot pink' => '#B8195F', 'sea green' => '#2E7F78', 'sky blue' => '#4C84AD',
+        'powder blue' => '#5E86AB', 'pastel gold' => '#B98B3E', 'black' => '#2C242C', 'magenta' => '#A9125B', 'rani' => '#B0135F', 'fuchsia' => '#B0135F', 'crimson' => '#9C1531',
+        'maroon' => '#6E1426', 'wine' => '#5E1830', 'red' => '#A81B26', 'rust' => '#A0451F', 'orange' => '#C4601B', 'peach' => '#CF8468', 'coral' => '#C75B4C',
+        'mango' => '#CC8A14', 'mustard' => '#B98416', 'lemon' => '#C2A32B', 'yellow' => '#CC9418', 'gold' => '#B98B3E', 'beige' => '#B39A78', 'cream' => '#C9B48E',
+        'ivory' => '#C9B48E', 'white' => '#CDBFA8', 'brown' => '#6E4630', 'olive' => '#6C6A2C', 'sage' => '#6F8A68', 'mint' => '#4F9A82', 'emerald' => '#0F6B4C',
+        'bottle' => '#14513B', 'green' => '#2B7350', 'teal' => '#17676B', 'turquoise' => '#1C8488', 'peacock' => '#0F6477', 'navy' => '#202F63', 'blue' => '#2A4F8F',
+        'grey' => '#77727C', 'gray' => '#77727C', 'silver' => '#8C8790', 'lilac' => '#8E6FA8', 'lavender' => '#8B78B4', 'mauve' => '#8E5E7E', 'violet' => '#5E3A8A',
+        'purple' => '#5B2A78', 'plum' => '#5C2450', 'blush' => '#C27C86', 'pink' => '#BE4674', 'rose' => '#B24A68',
+    ];
+    $text = mb_strtolower($text);
+    $best = null; $at = PHP_INT_MAX;
+    foreach ($tones as $word => $hex) {
+        if (preg_match('/\b' . $word . '\b/', $text, $m, PREG_OFFSET_CAPTURE) && $m[0][1] < $at) { $at = $m[0][1]; $best = $hex; }
+    }
+    return $best ?? '#4A1E40';
 }

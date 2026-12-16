@@ -44,7 +44,7 @@ if ($existing) {
 send_mail($email, '', 'You are on the list at ' . store_name(), mail_layout(
     'You are on the list',
     '<p>Thank you for signing up. We\'ll write when new sarees arrive or a price drops, and not otherwise.</p>'
-    . '<p style="font-size:12px;color:#678075;">Changed your mind? <a href="' . e(abs_url('newsletter/unsubscribe.php?token=' . $token)) . '" style="color:#CA326F;">Unsubscribe in one click</a>.</p>',
+    . '<p style="font-size:12px;color:#71666E;">Changed your mind? <a href="' . e(abs_url('newsletter/unsubscribe.php?token=' . $token)) . '" style="color:#2B1F28;">Unsubscribe in one click</a>.</p>',
     'Explore new arrivals', abs_url('products/')
 ));
 

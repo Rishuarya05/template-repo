@@ -83,7 +83,7 @@ $page_title     = 'Account Settings — ' . store_name();
 $page_css       = [url('profile/profile.css')];
 $page_js        = [url('profile/profile.js')];
 $active_nav     = 'account';
-$header_variant = 'maroon';
+$header_variant = 'default';
 require_once __DIR__ . '/../includes/header.php';
 
 $ph_title   = 'Account';
@@ -154,7 +154,7 @@ include __DIR__ . '/../includes/page-hero.php';
                 </div>
             </div>
             <button class="btn btn-outline btn-block" type="submit">Change password</button>
-            <p class="form-hint" style="justify-content:center;margin-top:10px;">Forgot it? <a href="<?= url('profile/forgot-password.php?email=' . rawurlencode((string)$user['email'])) ?>" style="color:var(--rose-gold);font-weight:600;">Reset by email</a></p>
+            <p class="form-hint" style="justify-content:center;margin-top:10px;">Forgot it? <a href="<?= url('profile/forgot-password.php?email=' . rawurlencode((string)$user['email'])) ?>" style="color:var(--maroon);font-weight:600;">Reset by email</a></p>
         </form>
 
         <p style="text-align:center;margin-top:16px;">

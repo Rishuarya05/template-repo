@@ -50,7 +50,7 @@ require ROOT_PATH . '/admin/settings/_nav.php';
     <div class="setting-row">
         <div class="sr-text">
             <b>Cash on Delivery</b>
-            <span>Not offered — the store takes <b>prepaid orders only</b>. Older COD orders are still handled as usual.</span>
+            <span>Not offered — the store takes prepaid orders only. Older COD orders are still handled as usual.</span>
         </div>
         <span class="badge muted">Off</span>
     </div>

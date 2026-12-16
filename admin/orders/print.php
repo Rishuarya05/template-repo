@@ -41,41 +41,41 @@ log_activity('bulk', 'store', null, 'Printed ' . count($orders) . ' ' . ($type =
 <meta charset="UTF-8">
 <meta name="robots" content="noindex">
 <title><?= $type === 'slip' ? 'Packing slips' : 'Invoices' ?> (<?= count($orders) ?>) — <?= e($store) ?></title>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..700&family=Rozha+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Gilda+Display&display=swap" rel="stylesheet">
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Anek Latin', Arial, sans-serif; color: #0E261F; background: #E0E8E4; font-size: 13px; line-height: 1.5; }
-    .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: #0E261F; color: #F1F6F4; }
+    body { font-family: 'Figtree', Arial, sans-serif; color: #2B1F28; background: #E8E0E6; font-size: 13px; line-height: 1.5; }
+    .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: #4A1E40; color: #F7F0F5; }
     .bar b { flex: 1; font-weight: 500; }
-    .bar button, .bar a { padding: 9px 18px; border-radius: 3px; border: 0; background: #C8195F; color: #fff; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
-    .bar a { background: transparent; color: #F1F6F4; border: 1px solid rgba(225,236,230,.3); }
+    .bar button, .bar a { padding: 9px 18px; border-radius: 5px; border: 0; background: #E6CFA4; color: #2B1F28; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .bar a { background: transparent; color: #F7F0F5; border: 1px solid rgba(234, 227, 232,.3); }
     .page { width: 210mm; min-height: 297mm; margin: 18px auto; padding: 16mm 15mm; background: #fff;  page-break-after: always; }
     .page:last-child { page-break-after: auto; }
-    .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-bottom: 14px; border-bottom: 2px solid #0E3B2E; }
-    .brand { font-family: 'Rozha One', Georgia, serif; font-size: 30px; color: #0E3B2E; line-height: 1; }
-    .brand em { color: #CA326F; }
-    .from { font-size: 11px; color: #657E74; margin-top: 6px; max-width: 70mm; white-space: pre-line; }
+    .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-bottom: 14px; border-bottom: 2px solid #4A1E40; }
+    .brand { font-family: 'Gilda Display', Georgia, serif; font-size: 30px; color: #2B1F28; line-height: 1; }
+    .brand em { color: #2B1F28; }
+    .from { font-size: 11px; color: #6F646C; margin-top: 6px; max-width: 70mm; white-space: pre-line; }
     .doc { text-align: right; }
-    .doc h1 { font-weight: 400; font-family: 'Rozha One', Georgia, serif; font-size: 22px; color: #0E3B2E; }
+    .doc h1 { font-weight: 400; font-family: 'Gilda Display', Georgia, serif; font-size: 22px; color: #2B1F28; }
     .doc .num { font-family: ui-monospace, Consolas, monospace; font-size: 20px; font-weight: 700; margin-top: 4px; }
-    .doc small { display: block; color: #657E74; }
+    .doc small { display: block; color: #6F646C; }
     .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin: 18px 0; }
-    .box { border: 1px solid #D3DDD8; border-radius: 3px; padding: 12px 14px; }
-    .box h4 { font-size: 12px; color: #7D978C; margin-bottom: 6px; }
+    .box { border: 1px solid #DED2DA; border-radius: 5px; padding: 12px 14px; }
+    .box h4 { font-size: 12px; color: #897C85; margin-bottom: 6px; }
     .to { font-size: 15px; line-height: 1.55; }
     .to b { font-size: 17px; }
-    .cod { margin-top: 10px; padding: 10px 12px; border-radius: 3px; background: #0E261F; color: #fff; font-size: 15px; font-weight: 700; text-align: center; }
-    .prepaid { margin-top: 10px; padding: 10px 12px; border-radius: 3px; border: 2px solid #1D7A45; color: #1D7A45; font-weight: 700; text-align: center; }
+    .cod { margin-top: 10px; padding: 10px 12px; border-radius: 5px; background: #4A1E40; color: #fff; font-size: 15px; font-weight: 700; text-align: center; }
+    .prepaid { margin-top: 10px; padding: 10px 12px; border-radius: 5px; border: 2px solid #1D7A45; color: #1D7A45; font-weight: 700; text-align: center; }
     table { width: 100%; border-collapse: collapse; margin-top: 6px; }
-    th { text-align: left; font-size: 12px; color: #7D978C; padding: 8px 6px; border-bottom: 1px solid #D3DDD8; }
-    td { padding: 10px 6px; border-bottom: 1px solid #E4EBE7; vertical-align: top; }
+    th { text-align: left; font-size: 12px; color: #897C85; padding: 8px 6px; border-bottom: 1px solid #DED2DA; }
+    td { padding: 10px 6px; border-bottom: 1px solid #EBE4E9; vertical-align: top; }
     .r { text-align: right; }
-    .tick { width: 18px; height: 18px; border: 1.5px solid #657E74; border-radius: 3px; display: inline-block; }
+    .tick { width: 18px; height: 18px; border: 1.5px solid #6F646C; border-radius: 4px; display: inline-block; }
     .totals { margin-left: auto; width: 75mm; margin-top: 10px; }
     .totals div { display: flex; justify-content: space-between; padding: 4px 6px; }
-    .totals .g { border-top: 2px solid #0E3B2E; margin-top: 4px; padding-top: 8px; font-size: 15px; font-weight: 700; color: #0E3B2E; }
-    .note { margin-top: 16px; padding: 10px 12px; border-left: 3px solid #CAA65F; background: #F2F7F5; font-size: 12.5px; }
-    .foot { margin-top: 26px; padding-top: 12px; border-top: 1px dashed #B2C0BA; font-size: 11px; color: #657E74; display: flex; justify-content: space-between; gap: 12px; }
+    .totals .g { border-top: 2px solid #4A1E40; margin-top: 4px; padding-top: 8px; font-size: 15px; font-weight: 700; color: #2B1F28; }
+    .note { margin-top: 16px; padding: 10px 12px; border-left: 3px solid #CAA65F; background: #F8F5F6; font-size: 12.5px; }
+    .foot { margin-top: 26px; padding-top: 12px; border-top: 1px dashed #BDB5BB; font-size: 11px; color: #6F646C; display: flex; justify-content: space-between; gap: 12px; }
     @media print {
         body { background: #fff; }
         .bar { display: none; }
@@ -118,7 +118,7 @@ log_activity('bulk', 'store', null, 'Printed ' . count($orders) . ' ' . ($type =
             <?php else: ?>
                 <div><?= $isCod ? 'Cash on Delivery (collected)' : 'Paid online' ?></div><div class="prepaid">PREPAID · DO NOT COLLECT</div>
             <?php endif; ?>
-            <div style="margin-top:8px;color:#657E74;"><?= $qty ?> piece<?= $qty === 1 ? '' : 's' ?></div>
+            <div style="margin-top:8px;color:#6F646C;"><?= $qty ?> piece<?= $qty === 1 ? '' : 's' ?></div>
         </div>
     </div>
 

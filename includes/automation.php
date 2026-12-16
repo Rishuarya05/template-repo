@@ -304,14 +304,14 @@ function low_stock_check_order(int $orderId): void {
     $to = store_notify_email();
     $rows = '';
     foreach ($hits as $p) {
-        $rows .= '<tr><td style="padding:8px 0;border-bottom:1px solid #D7E2DD;">' . e($p['name']) . ($p['sku'] ? ' <span style="color:#678075">(' . e($p['sku']) . ')</span>' : '') . '</td>'
-               . '<td style="padding:8px 0;border-bottom:1px solid #D7E2DD;text-align:right;font-weight:bold;color:' . ($p['sold_out'] ? '#B3324A' : '#A3610F') . '">'
+        $rows .= '<tr><td style="padding:8px 0;border-bottom:1px solid #E1D8DE;">' . e($p['name']) . ($p['sku'] ? ' <span style="color:#71666E">(' . e($p['sku']) . ')</span>' : '') . '</td>'
+               . '<td style="padding:8px 0;border-bottom:1px solid #E1D8DE;text-align:right;font-weight:bold;color:' . ($p['sold_out'] ? '#B3324A' : '#A3610F') . '">'
                . ($p['sold_out'] ? 'Sold out' : (int)$p['stock_quantity'] . ' left') . '</td></tr>';
         log_activity($p['sold_out'] ? 'sold_out' : 'low_stock', 'product', (int)$p['id'], $p['name'] . ($p['sold_out'] ? ' sold out' : ' down to ' . (int)$p['stock_quantity']), 'system');
     }
     if ($to !== '') {
         $html = mail_layout('Time to restock', '<p>These sarees are running low after a recent order:</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;margin:12px 0;">' . $rows . '</table>'
-            . '<p style="font-size:13px;color:#678075;">Customers who tapped "Notify me" are emailed automatically when you add stock.</p>',
+            . '<p style="font-size:13px;color:#71666E;">Customers who tapped "Notify me" are emailed automatically when you add stock.</p>',
             'Update stock', abs_url('admin/products/manage-products.php?filter=low'));
         send_mail($to, store_name(), 'Low stock: ' . count($hits) . ' saree' . (count($hits) === 1 ? '' : 's') . ' need restocking', $html);
     }
@@ -526,7 +526,7 @@ function auto_job_review_requests(): int {
         if ($items) {
             $links = '';
             foreach ($items as $i) {
-                $links .= '<p style="margin:8px 0;"><a href="' . e(abs_url('products/product-details.php?id=' . (int)$i['product_id'] . '#reviews')) . '" style="color:#114A3A;font-weight:bold;">★ Review ' . e($i['product_name']) . '</a></p>';
+                $links .= '<p style="margin:8px 0;"><a href="' . e(abs_url('products/product-details.php?id=' . (int)$i['product_id'] . '#reviews')) . '" style="color:#22191F;font-weight:bold;">★ Review ' . e($i['product_name']) . '</a></p>';
             }
             send_mail($o['email'], (string)$o['full_name'], 'How is your saree? — ' . store_name(), mail_layout(
                 'How is your saree?',
@@ -566,7 +566,7 @@ function auto_job_cart_reminders(): int {
         if (!$items) { continue; }
         $rows = '';
         foreach ($items as $i) {
-            $rows .= '<tr><td style="padding:8px 0;border-bottom:1px solid #D7E2DD;">' . e($i['name']) . ($i['quantity'] > 1 ? ' × ' . (int)$i['quantity'] : '') . '</td><td style="padding:8px 0;border-bottom:1px solid #D7E2DD;text-align:right;">' . e(money($i['selling_price'])) . '</td></tr>';
+            $rows .= '<tr><td style="padding:8px 0;border-bottom:1px solid #E1D8DE;">' . e($i['name']) . ($i['quantity'] > 1 ? ' × ' . (int)$i['quantity'] : '') . '</td><td style="padding:8px 0;border-bottom:1px solid #E1D8DE;text-align:right;">' . e(money($i['selling_price'])) . '</td></tr>';
         }
         send_mail($u['email'], (string)$u['full_name'], 'You left something beautiful in your bag', mail_layout(
             'Still thinking it over?',
@@ -623,7 +623,7 @@ function auto_job_daily_digest(): string {
     $enq     = (int)$q("SELECT COUNT(*) FROM contact_messages WHERE status = 'new'");
     $thr     = auto_num('low_stock_threshold', 3);
     $low     = db()->query("SELECT name, stock_quantity FROM products WHERE status IN ('active','out_of_stock') AND stock_quantity <= $thr ORDER BY stock_quantity, name LIMIT 10")->fetchAll();
-    $line = fn($label, $val, $hot = false) => '<tr><td style="padding:9px 0;border-bottom:1px solid #D7E2DD;">' . $label . '</td><td style="padding:9px 0;border-bottom:1px solid #D7E2DD;text-align:right;font-weight:bold;color:' . ($hot ? '#114A3A' : '#0E261F') . '">' . $val . '</td></tr>';
+    $line = fn($label, $val, $hot = false) => '<tr><td style="padding:9px 0;border-bottom:1px solid #E1D8DE;">' . $label . '</td><td style="padding:9px 0;border-bottom:1px solid #E1D8DE;text-align:right;font-weight:bold;color:' . ($hot ? '#22191F' : '#2B1F28') . '">' . $val . '</td></tr>';
     $body = '<p>Good morning! Here is your store at a glance.</p>'
           . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;margin:12px 0;">'
           . $line('Yesterday\'s orders', $yOrders . ' · ' . e(money($yRev)))
@@ -634,7 +634,7 @@ function auto_job_daily_digest(): string {
           . $line('New enquiries', (string)$enq, $enq > 0)
           . '</table>';
     if ($low) {
-        $body .= '<p style="margin-top:18px;"><b>Low on stock</b></p><p style="font-size:13.5px;color:#0E261F;">';
+        $body .= '<p style="margin-top:18px;"><b>Low on stock</b></p><p style="font-size:13.5px;color:#2B1F28;">';
         foreach ($low as $p) { $body .= e($p['name']) . ' — ' . ((int)$p['stock_quantity'] > 0 ? (int)$p['stock_quantity'] . ' left' : '<b style="color:#B3324A">sold out</b>') . '<br>'; }
         $body .= '</p>';
     }

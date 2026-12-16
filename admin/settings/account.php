@@ -70,7 +70,7 @@ require ROOT_PATH . '/admin/settings/_nav.php';
 <?php if ($flash): ?><div class="alert ok"><?= e($flash) ?></div><?php endif; ?>
 <?php foreach ($errors as $er): ?><div class="alert bad"><?= e($er) ?></div><?php endforeach; ?>
 <?php if ($usingDefault): ?>
-    <div class="alert warn"><b>You're still using the default password.</b>&nbsp;Anyone who knows it can open this panel — set your own below before the store goes live.</div>
+    <div class="alert warn"><span><b>You're still using the default password.</b>&nbsp;Anyone who knows it can open this panel — set your own below before the store goes live.</span></div>
 <?php endif; ?>
 <form method="post" class="panel" autocomplete="off">
     <?= csrf_field() ?>

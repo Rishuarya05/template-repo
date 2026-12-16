@@ -91,7 +91,7 @@ $admin_active     = 'coupons';
 $admin_breadcrumb = [['Dashboard', url('admin/dashboard.php')], ['Promo Codes', null]];
 $admin_subtitle   = 'Discount codes customers can apply at checkout.';
 $admin_help = [
-    ['coupons', 'Create a code — the newest live one is advertised on the homepage offer ticket.'],
+    ['coupons', 'Create a code — the newest live one is advertised on the homepage offer card.'],
     ['clock', 'Add start / end dates or a usage limit; <b>Pause</b> stops a code immediately.'],
 ];
 require_once ROOT_PATH . '/includes/admin-header.php';

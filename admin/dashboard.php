@@ -96,7 +96,6 @@ $greet = $hour < 12 ? 'Good morning' : ($hour < 17 ? 'Good afternoon' : 'Good ev
 $firstName = explode(' ', trim($adminName))[0];
 ?>
 <section class="dash-hero">
-    <?= lx_mandala('dh-buta') ?>
     <div>
         <span class="dh-eyebrow"><?= date('l, d F Y') ?></span>
         <h1><?= e($greet) ?>, <em><?= e($firstName) ?></em></h1>

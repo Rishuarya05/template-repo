@@ -1,5 +1,5 @@
 /* =====================================================
-   Weave interactions (loaded after main.js)
+   Quiet interactions (loaded after main.js)
    Purely presentational: never changes cart/wishlist data,
    only listens to the same clicks main.js handles.
    ===================================================== */
@@ -10,28 +10,6 @@
     var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     html.classList.add('lx-ready', 'lx-img');
-
-    /* ---------- welcome screen: woven strips that part (a visit that starts on the homepage) ---------- */
-    var intro = document.querySelector('.lx-intro');
-    if (intro && !html.classList.contains('no-intro')) {
-        try { sessionStorage.setItem('xy_intro', '1'); } catch (e) {}
-        html.classList.add('lx-hold');
-        intro.querySelectorAll('.wv i').forEach(function (s, k) { s.style.setProperty('--k', k); });
-        var t0 = Date.now(), introGone = false;
-        var finishIntro = function () {
-            if (introGone) return;
-            introGone = true;
-            intro.classList.add('done');
-            setTimeout(function () { html.classList.remove('lx-hold'); }, 450);   // the headline starts while the strips part
-            setTimeout(function () { intro.remove(); }, 1500);
-        };
-        var hideIntro = function () { setTimeout(finishIntro, Math.max(0, 1000 - (Date.now() - t0))); };
-        if (document.readyState === 'complete') hideIntro(); else window.addEventListener('load', hideIntro);
-        // Never let it hold up a visitor: it parts after 1.4s even on a slow page load,
-        // and any click, tap or key press parts it straight away.
-        setTimeout(finishIntro, 1400);
-        ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, finishIntro, { once: true, passive: true }); });
-    } else if (intro) { intro.remove(); }
 
     /* ---------- image fade-in once loaded ---------- */
     function markImgs(root) {
@@ -44,8 +22,8 @@
 
     /* ---------- scroll reveals (staggered) ---------- */
     var AUTO = [
-        ['.pd-info > *', 'right'], ['.pd-similar-head', ''], ['.empty-ornate', ''],
-        ['.tl-step', ''], ['.main-col .panel', ''], ['.side-col .panel', 'right']
+        ['.empty-ornate', ''], ['.tl-step', ''], ['.main-col .panel', ''], ['.side-col .panel', ''],
+        ['.trust-item', ''], ['.tc-photo', ''], ['.step-row li', ''], ['.say', ''], ['.wear-row', ''], ['.footer-grid > *', ''], ['.circle-inner > *', '']
     ];
     var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
@@ -66,7 +44,10 @@
             groups.get(p).push(el);
         });
         groups.forEach(function (els) {
-            els.forEach(function (el, k) { el.style.setProperty('--rd', (((mod ? k % mod : k) * step)).toFixed(2) + 's'); });
+            // one after another along a row; the next row starts again
+            var top = els[0].offsetTop, row = els.filter(function (el) { return Math.abs(el.offsetTop - top) < 4; }).length;
+            var n = Math.max(1, Math.min(mod || 8, row > 1 ? row : mod || 8));
+            els.forEach(function (el, k) { el.style.setProperty('--rd', ((k % n) * step).toFixed(2) + 's'); });
         });
     }
 
@@ -85,16 +66,22 @@
                 if (pair[1]) el.setAttribute('data-rv', pair[1]);
                 found.push(el);
             });
-            stagger(found, 0.08, 6);
+            stagger(found, 0.07, 4);
             found.forEach(function (el) { io.observe(el); });
         });
         var cards = [];
         root.querySelectorAll('.reveal:not(.in)').forEach(function (el) { cards.push(el); });
         if (root !== document && root.classList && root.classList.contains('reveal') && !root.classList.contains('in')) cards.push(root);
-        stagger(cards, 0.09, 4);
+        stagger(cards, 0.07, 8);
         cards.forEach(function (el) { io.observe(el); });
-        // Cards already on the page at load show within 1.6s even if the observer never fires.
-        if (root === document) setTimeout(function () { cards.forEach(function (el) { el.classList.add('in'); }); }, 1600);
+        // Safety net: whatever is on screen shows within 1.6s, and everything does if the observer never fires at all.
+        if (root === document) setTimeout(function () {
+            var none = cards.length && !cards.some(function (el) { return el.classList.contains('in'); });
+            cards.forEach(function (el) {
+                var r = el.getBoundingClientRect();
+                if (none || (r.top < window.innerHeight && r.bottom > 0)) el.classList.add('in');
+            });
+        }, 1600);
         setTimeout(function () {
             root.querySelectorAll('.lx-rv:not(.lx-in)').forEach(function (el) {
                 var r = el.getBoundingClientRect();
@@ -108,7 +95,7 @@
         new MutationObserver(function (muts) {
             muts.forEach(function (m) {
                 m.addedNodes.forEach(function (n) {
-                    if (n.nodeType !== 1 || n.classList.contains('toast-wrap') || n.classList.contains('lx-fly') || n.classList.contains('lx-burst')) return;
+                    if (n.nodeType !== 1 || n.classList.contains('toast-wrap')) return;
                     if (n.closest && n.closest('.toast-wrap')) return;
                     markImgs(n);
                     setupReveal(n);
@@ -118,97 +105,24 @@
     }
 
     /* ---------- helpers ---------- */
-    function visibleEl(sel) {
-        var list = document.querySelectorAll(sel);
-        for (var k = 0; k < list.length; k++) {
-            var r = list[k].getBoundingClientRect();
-            if (r.width > 0 && r.height > 0) return list[k];
-        }
-        return null;
-    }
     function bump(sel) {
         document.querySelectorAll(sel).forEach(function (b) {
             b.classList.remove('lx-bump'); void b.offsetWidth; b.classList.add('lx-bump');
         });
     }
 
-    /* ---------- fly-to-cart ---------- */
+    /* ---------- added to the bag / wishlist: the small count pops once ---------- */
     document.addEventListener('click', function (e) {
         var btn = e.target.closest && e.target.closest('[data-add-cart]');
-        if (!btn || btn.disabled || btn.classList.contains('is-disabled')) return;
-        var card = btn.closest('.product-card');
-        var src = (card && card.querySelector('img.pm-main')) || document.getElementById('pdMainImage');
-        var target = visibleEl('.site-header .icon-btn[href$="cart/"]') || visibleEl('.bottom-nav a[href$="cart/"]');
-        if (!src || !target || reduce || !src.animate) { bump('.cart-count'); return; }
-        var a = src.getBoundingClientRect(), b = target.getBoundingClientRect();
-        var w = Math.min(150, a.width), h = w * 1.3;
-        var x0 = a.left + a.width / 2 - w / 2, y0 = a.top + a.height / 2 - h / 2;
-        var x1 = b.left + b.width / 2 - w / 2, y1 = b.top + b.height / 2 - h / 2;
-        var fly = document.createElement('img');
-        fly.className = 'lx-fly'; fly.src = src.currentSrc || src.src; fly.alt = '';
-        fly.style.cssText = 'left:' + x0 + 'px;top:' + y0 + 'px;width:' + w + 'px;height:' + h + 'px;';
-        document.body.appendChild(fly);
-        var dx = x1 - x0, dy = y1 - y0;
-        // the photo folds itself in half twice, then goes straight to the bag
-        fly.animate([
-            { transform: 'translate(0,0) scale(1,1)', easing: 'cubic-bezier(.7,0,.2,1)' },
-            { transform: 'translate(0,0) scale(1,.5)', offset: 0.2, easing: 'cubic-bezier(.7,0,.2,1)' },
-            { transform: 'translate(0,0) scale(.5,.5)', offset: 0.4, easing: 'cubic-bezier(.6,0,.3,1)' },
-            { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.12,.12)' }
-        ], { duration: 850 }).onfinish = function () {
-            fly.remove();
-            bump('.cart-count');
-        };
+        if (btn && !btn.disabled && !btn.classList.contains('is-disabled')) setTimeout(function () { bump('.cart-count'); }, 0);
     }, true);
-
-    /* ---------- wishlist: a tassel of threads ---------- */
-    function burst(el) {
-        if (reduce) return;
-        var r = el.getBoundingClientRect();
-        var box = document.createElement('div');
-        box.className = 'lx-burst';
-        box.style.left = (r.left + r.width / 2) + 'px';
-        box.style.top = (r.top + r.height / 2) + 'px';
-        document.body.appendChild(box);
-        var cols = ['#C8195F', '#0E3B2E', '#D9A441'];
-        for (var k = 0; k < 12; k++) {
-            var p = document.createElement('i');
-            p.style.background = cols[k % cols.length];
-            box.appendChild(p);
-            var deg = k * 30;
-            p.animate([
-                { transform: 'rotate(' + deg + 'deg) translateX(12px) scaleX(0)' },
-                { transform: 'rotate(' + deg + 'deg) translateX(20px) scaleX(1)', offset: 0.5 },
-                { transform: 'rotate(' + deg + 'deg) translateX(44px) scaleX(0)' }
-            ], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
-        }
-        setTimeout(function () { box.remove(); }, 700);
-    }
     document.addEventListener('click', function (e) {
         var b = e.target.closest && e.target.closest('[data-wish]');
         if (!b) return;
-        var id = b.getAttribute('data-wish');
         setTimeout(function () {
-            var on = window.AG && window.AG.Wish ? window.AG.Wish.has(id) : b.classList.contains('active');
             b.classList.remove('lx-pop'); void b.offsetWidth; b.classList.add('lx-pop');
-            if (on) burst(b);
             bump('.wishlist-count');
         }, 0);
-    });
-
-    /* ---------- product image morph between pages ---------- */
-    document.addEventListener('click', function (e) {
-        var link = e.target.closest && e.target.closest('.product-card a[href]');
-        if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        var img = link.closest('.product-card').querySelector('img.pm-main');
-        var pdImg = document.getElementById('pdMainImage');
-        if (pdImg) pdImg.style.viewTransitionName = 'none';
-        if (img) img.style.viewTransitionName = 'lx-product';
-    });
-    window.addEventListener('pageshow', function () {
-        document.querySelectorAll('img.pm-main').forEach(function (i) { i.style.viewTransitionName = ''; });
-        var pdImg = document.getElementById('pdMainImage');
-        if (pdImg) pdImg.style.viewTransitionName = '';
     });
 
     /* ---------- product details: zoom, swipe, lightbox ---------- */
@@ -424,25 +338,6 @@
             else if (e.key === 'ArrowLeft') lbShow(idx - 1);
             else if (e.key === 'ArrowRight') lbShow(idx + 1);
         });
-    }
-
-    /* ---------- order placed: lengths of thread drop past the page ---------- */
-    var party = document.querySelector('[data-celebrate]');
-    if (party && !reduce && party.animate) {
-        setTimeout(function () {
-            var cols = ['#C8195F', '#0E3B2E', '#D9A441', '#E0558C'];
-            var n = Math.min(40, Math.round(innerWidth / 26));
-            for (var k = 0; k < n; k++) {
-                var c = document.createElement('i');
-                var len = 60 + Math.random() * 140;
-                c.style.cssText = 'position:fixed;z-index:9997;pointer-events:none;top:0;left:' + ((k + 0.5) / n * 100).toFixed(1) + '%;width:4px;height:' + len + 'px;background:' + cols[k % cols.length];
-                document.body.appendChild(c);
-                c.animate([
-                    { transform: 'translateY(' + -len + 'px)' },
-                    { transform: 'translateY(' + (innerHeight + 20) + 'px)' }
-                ], { duration: 1100 + Math.random() * 900, delay: Math.random() * 500, easing: 'cubic-bezier(.5,0,.7,1)', fill: 'both' }).onfinish = (function (el) { return function () { el.remove(); }; })(c);
-            }
-        }, 350);
     }
 
     /* ---------- init ---------- */

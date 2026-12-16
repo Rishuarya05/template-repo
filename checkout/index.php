@@ -140,7 +140,7 @@ include __DIR__ . '/../includes/page-hero.php';
                         </label>
                         <?php endif; ?>
                         <?php if (!$rzpReady && !$codOn): ?>
-                        <p class="note-pill" style="background:#FDE9EC;color:#1E735B"><span><b>Ordering is paused for a moment.</b> We're updating our payment options — please check back shortly or <a href="<?= url('legal/contact.php') ?>">contact us</a>.</span></p>
+                        <p class="note-pill" style="background:#FDE9EC;color:#2A1E26"><span><b>Ordering is paused for a moment.</b> We're updating our payment options — please check back shortly or <a href="<?= url('legal/contact.php') ?>">contact us</a>.</span></p>
                         <?php endif; ?>
                         <div class="co-trust3">
                             <div><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.5 8 8 11 4.5-3 8-6 8-11V5z"/></svg></span>100% Secure Payments</div>

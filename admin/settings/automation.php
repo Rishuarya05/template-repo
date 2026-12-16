@@ -96,7 +96,7 @@ $refLink = function (array $r): string {
 </div>
 
 <?php if (!$mailOn || !$srOn): ?>
-    <div class="alert warn" style="margin-bottom:16px;"><?= !$mailOn ? '<b>Email isn\'t set up yet</b>, so reminders, review requests and summaries are only written to logs/mail.log. ' : '' ?><?= !$srOn ? '<b>Shiprocket isn\'t connected</b>, so courier booking and tracking sync wait for you to add shipments by hand. ' : '' ?>Switches with a note below start working on their own once that's done.</div>
+    <div class="alert warn" style="margin-bottom:16px;"><span><?= !$mailOn ? '<b>Email isn\'t set up yet</b>, so reminders, review requests and summaries are only written to logs/mail.log. ' : '' ?><?= !$srOn ? '<b>Shiprocket isn\'t connected</b>, so courier booking and tracking sync wait for you to add shipments by hand. ' : '' ?>Switches with a note below start working on their own once that's done.</span></div>
 <?php endif; ?>
 <div class="form-2col">
     <form class="col-left" method="post">

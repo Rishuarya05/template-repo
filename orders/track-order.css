@@ -9,7 +9,7 @@
 .to-hero { text-align: center; margin-bottom: 24px; }
 .to-hero .pin {
     width: 52px; height: 52px; margin: 0 auto 10px;
-    border-radius: 3px; display: grid; place-items: center;
+    border-radius: 5px; display: grid; place-items: center;
     background: var(--soft-pink); color: var(--maroon);
     box-shadow: var(--shadow-sm);
 }
@@ -22,23 +22,23 @@
 .to-form .to-fieldwrap { position: relative; flex: 1 1 260px; display: flex; align-items: center; }
 .to-form .to-fieldwrap > svg {
     position: absolute; left: 16px; width: 18px; height: 18px;
-    color: var(--rose-gold); pointer-events: none;
+    color: var(--maroon); pointer-events: none;
 }
 .to-form input {
     width: 100%; background: var(--white);
-    border: 1px solid var(--line); border-radius: 2px;
+    border: 1px solid var(--line); border-radius: 5px;
     padding: 13px 18px 13px 44px; font-size: 14.5px;
     box-shadow: var(--shadow-sm); color: var(--ink);
     transition: border-color .15s, box-shadow .15s;
 }
 .to-form input::placeholder { color: var(--muted); }
-.to-form input:focus { outline: none; border-color: var(--rose-gold); box-shadow: var(--ring); }
+.to-form input:focus { outline: none; border-color: var(--maroon); box-shadow: var(--ring); }
 .to-form .btn { flex: 0 0 auto; }
 .to-hint {
     display: flex; align-items: center; justify-content: center; gap: 7px;
     font-size: 12.5px; color: var(--muted); margin-top: 11px;
 }
-.to-hint svg { width: 15px; height: 15px; color: var(--rose-gold); flex: 0 0 auto; }
+.to-hint svg { width: 15px; height: 15px; color: var(--maroon); flex: 0 0 auto; }
 
 /* ---------- Results wrapper ---------- */
 .to-results { margin-top: 24px; }
@@ -66,13 +66,13 @@
     font-size: 14.5px; font-weight: 600; color: var(--ink);
     display: inline-flex; align-items: center; gap: 8px; word-break: break-word;
 }
-.to-field .val > svg.pre { width: 15px; height: 15px; color: var(--rose-gold); flex: 0 0 auto; }
+.to-field .val > svg.pre { width: 15px; height: 15px; color: var(--maroon); flex: 0 0 auto; }
 
 /* copy button */
 .copy-btn {
-    width: 26px; height: 26px; border-radius: 3px; flex: 0 0 auto;
+    width: 26px; height: 26px; border-radius: 5px; flex: 0 0 auto;
     display: inline-grid; place-items: center;
-    color: var(--rose-gold); background: var(--soft-pink);
+    color: var(--maroon); background: var(--soft-pink);
     transition: background .15s, color .15s;
 }
 .copy-btn:hover { background: var(--maroon); color: #fff; }
@@ -83,7 +83,7 @@
 .to-items { display: flex; flex-direction: column; gap: 12px; }
 .oi-row { display: flex; align-items: center; gap: 10px; }
 .oi-row img {
-    width: 46px; height: 58px; object-fit: cover; border-radius: 3px;
+    width: 46px; height: 58px; object-fit: cover; border-radius: 5px;
     background: var(--cream-2); flex: 0 0 auto;
 }
 .oi-info { flex: 1; min-width: 0; }
@@ -110,8 +110,8 @@
 .to-total { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
 .to-total .lbl { font-size: 11px; color: var(--muted); }
 .to-total .val {
-    display: block; font-family: var(--font-display);
-    font-size: 1.55rem; font-weight: 400; color: var(--maroon); line-height: 1.2; margin-top: 2px;
+    display: block; font-family: var(--font-body); font-weight: 600;
+    font-size: 1.35rem;  color: var(--maroon); line-height: 1.2; margin-top: 2px;
 }
 .to-total .note { font-size: 11.5px; color: var(--muted); }
 
@@ -122,7 +122,7 @@
     color: var(--maroon); font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
     display: inline-flex; align-items: center; gap: 5px;
 }
-.to-track-link:hover { color: var(--rose-gold); }
+.to-track-link:hover { color: var(--maroon); }
 .to-track-link svg { width: 15px; height: 15px; }
 
 /* ---------- Timeline head + step tail ---------- */
@@ -150,12 +150,12 @@
 }
 .to-help-txt { display: flex; align-items: center; gap: 14px; }
 .to-help-txt .ic {
-    width: 46px; height: 46px; border-radius: 3px; flex: 0 0 auto;
+    width: 46px; height: 46px; border-radius: 5px; flex: 0 0 auto;
     background: #fff; display: grid; place-items: center; color: var(--maroon);
     box-shadow: var(--shadow-sm);
 }
 .to-help-txt .ic svg { width: 22px; height: 22px; }
-.to-help-txt strong { display: block; font-family: var(--font-body); font-size: 1.2rem; color: var(--maroon); font-weight: 600; }
+.to-help-txt strong { display: block; font-family: var(--font-display); font-size: 1.1rem; color: var(--maroon); font-weight: 400; }
 .to-help-txt span { font-size: 13px; color: var(--muted); }
 .to-help .btn-wa { flex: 0 0 auto; }
 

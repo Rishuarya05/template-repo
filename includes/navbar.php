@@ -2,7 +2,7 @@
 /**
  * Global header.
  * A page may set before including header.php:
- *   $header_variant : 'default' (hamburger+centered logo) | 'back' | 'title' | 'maroon'
+ *   $header_variant : 'default' (hamburger+centered logo) | 'back' | 'title'
  *   $header_title   : title text for the 'title' variant (e.g. "All Sarees")
  *   $header_note    : right-side plain label (e.g. "Secure Checkout")
  *   $header_search  : bool — show prominent search bar under the header (phones)
@@ -18,7 +18,6 @@ $header_title   = $header_title ?? '';
 $header_note    = $header_note ?? '';
 $header_search  = $header_search ?? false;
 $active_nav     = $active_nav ?? '';
-$is_maroon      = $header_variant === 'maroon';
 
 // Mega-menu data (tolerant of an empty catalogue)
 $mm_cats = $mm_fabrics = $mm_occasions = [];
@@ -47,7 +46,11 @@ $lotus = lx_lotus();
 <!-- Desktop utility bar (scrolls away with the page; outside the sticky header so the header never changes height) -->
 <div class="util-bar">
     <div class="container util-inner">
-        <span class="util-note">Free shipping above <?= money($freeShip) ?><?php if (cod_enabled()): ?> &nbsp;·&nbsp; Cash on Delivery across India<?php endif; ?></span>
+        <span class="util-note" data-lines>
+            <span class="on">Free shipping above <?= money($freeShip) ?><?php if (cod_enabled()): ?> &nbsp;·&nbsp; Cash on Delivery across India<?php endif; ?></span>
+            <span>Easy returns within <?= (int)return_window_days() ?> days of delivery</span>
+            <span>Every saree checked by hand before it is packed</span>
+        </span>
         <nav class="util-links" aria-label="Help">
             <a href="<?= url('orders/track-order.php') ?>">Track Order</a>
             <a href="<?= url('legal/contact.php') ?>">Contact</a>
@@ -64,7 +67,7 @@ $lotus = lx_lotus();
     </div>
 </div>
 
-<header class="site-header<?= $is_maroon ? ' site-header--maroon' : '' ?>" data-smart-header>
+<header class="site-header" data-smart-header>
     <div class="container header-main">
         <!-- LEFT -->
         <div class="header-left">
@@ -149,11 +152,9 @@ $lotus = lx_lotus();
                     <?= e($header_note) ?>
                 </span>
             <?php else: ?>
-                <?php if (!$is_maroon): ?>
-                    <a class="icon-btn" href="<?= url('wishlist/') ?>" aria-label="Wishlist"><?= $ico['heart'] ?><span class="badge-count wishlist-count">0</span></a>
-                    <a class="icon-btn" href="<?= url('cart/') ?>" aria-label="Cart"><?= $ico['bag'] ?><span class="badge-count cart-count">0</span></a>
-                    <a class="icon-btn account-desktop" href="<?= url('profile/') ?>" aria-label="Account"><?= $ico['user'] ?></a>
-                <?php endif; ?>
+                <a class="icon-btn" href="<?= url('wishlist/') ?>" aria-label="Wishlist"><?= $ico['heart'] ?><span class="badge-count wishlist-count">0</span></a>
+                <a class="icon-btn" href="<?= url('cart/') ?>" aria-label="Cart"><?= $ico['bag'] ?><span class="badge-count cart-count">0</span></a>
+                <a class="icon-btn account-desktop" href="<?= url('profile/') ?>" aria-label="Account"><?= $ico['user'] ?></a>
             <?php endif; ?>
         </div>
     </div>

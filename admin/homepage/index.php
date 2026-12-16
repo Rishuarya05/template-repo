@@ -95,7 +95,7 @@ $copy = [
     ],
     'best' => [
         'icon'   => 'star',
-        'where'  => 'The stepped row of sarees below the moving strip of words.',
+        'where'  => 'The sarees right after “Where are you wearing it?”.',
         'auto'   => 'Sarees switched to Featured (up to 8). With fewer than 4 Featured, the 8 highest-priced sarees.',
         'manual' => 'Pick up to 8 sarees, in the order you want them shown.',
         'search' => 'Search sarees by name, category or SKU to add…',
@@ -103,7 +103,7 @@ $copy = [
     ],
     'bridal' => [
         'icon'   => 'sparkle',
-        'where'  => 'The pink wedding chapter where three saree photos fan out like folded cloth.',
+        'where'  => 'The plum wedding band with three saree photos side by side.',
         'auto'   => '3 sarees: Featured ones first, then Wedding Sarees, newest first.',
         'manual' => 'Pick up to 3 sarees, in order. If you pick fewer, the empty places are filled automatically.',
         'search' => 'Search sarees by name, category or SKU to add…',

@@ -20,7 +20,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <a class="btn btn-outline" href="<?= url('cart/') ?>">Back to Cart</a>
             </div>
             <p class="mt-2">
-                <?= wa_help_link('Hello ' . store_name() . ', my payment failed for order ' . ($num ?: '') . '. Please help.', 'Need help? Chat on WhatsApp', '', 'Need help? Contact us', '', 'color:var(--rose-gold);font-size:13.5px;') ?>
+                <?= wa_help_link('Hello ' . store_name() . ', my payment failed for order ' . ($num ?: '') . '. Please help.', 'Need help? Chat on WhatsApp', '', 'Need help? Contact us', '', 'color:var(--maroon);font-size:13.5px;') ?>
             </p>
         </div>
     </div>

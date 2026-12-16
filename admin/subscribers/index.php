@@ -20,8 +20,8 @@ function newsletter_html(array $d, string $unsubUrl): string {
         }
     }
     $html = mail_layout($d['heading'] !== '' ? $d['heading'] : $d['subject'], $body, $d['cta_label'], $cta);
-    $foot = '<p style="margin:8px 0 0;font-size:12px;color:#678075;">You are receiving this because you joined the ' . e(store_name()) . ' letters. '
-          . '<a href="' . e($unsubUrl) . '" style="color:#CA326F;">Unsubscribe in one click</a>.</p>';
+    $foot = '<p style="margin:8px 0 0;font-size:12px;color:#71666E;">You are receiving this because you joined the ' . e(store_name()) . ' letters. '
+          . '<a href="' . e($unsubUrl) . '" style="color:#2B1F28;">Unsubscribe in one click</a>.</p>';
     return str_replace(e(store_name()) . ' · Handpicked premium sarees</td>', e(store_name()) . ' · Handpicked premium sarees' . $foot . '</td>', $html);
 }
 
@@ -95,7 +95,7 @@ require_once ROOT_PATH . '/includes/admin-header.php';
     <?= csrf_field() ?>
     <div class="panel-head"><h3>Send a letter</h3><span class="ph-count"><?= $lastSent ? e('Last sent ' . date('d M Y', strtotime($lastSent))) : 'Nothing sent yet' ?></span></div>
     <?php if (!mail_ready()): ?>
-        <div class="alert warn">Email isn't set up yet — letters are only written to <b>logs/mail.log</b>. Add your Gmail details in <b>config/mail-config.php</b> to deliver them.</div>
+        <div class="alert warn"><span>Email isn't set up yet — letters are only written to <b>logs/mail.log</b>. Add your Gmail details in <b>config/mail-config.php</b> to deliver them.</span></div>
     <?php elseif ($active > 450): ?>
         <div class="alert warn">A normal Gmail account can send about 500 emails a day — with <?= $active ?> subscribers, part of the list may not go out until tomorrow.</div>
     <?php endif; ?>

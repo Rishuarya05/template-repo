@@ -42,7 +42,7 @@ try {
     }
     // Live site: never reveal technical details to visitors.
     die('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>We\'ll be right back</title>'
-      . '<body style="margin:0;background:#F3F7F4"><div style="font-family:Arial,sans-serif;max-width:520px;margin:14vh auto;padding:0 24px;color:#14231D">'
-      . '<h1 style="font-family:Georgia,serif;font-size:32px;margin:0 0 10px;color:#0E3B2E">We\'ll be right back</h1>'
-      . '<p style="color:#55675F;line-height:1.6">The store is taking a short break. Please try again in a few minutes.</p></div></body>');
+      . '<body style="margin:0;background:#FFFFFF"><div style="font-family:Arial,sans-serif;max-width:520px;margin:14vh auto;padding:0 24px;color:#2B1F28">'
+      . '<h1 style="font-family:Georgia,serif;font-size:32px;margin:0 0 10px;color:#2B1F28">We\'ll be right back</h1>'
+      . '<p style="color:#75676F;line-height:1.6">The store is taking a short break. Please try again in a few minutes.</p></div></body>');
 }

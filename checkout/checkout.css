@@ -9,8 +9,8 @@
 .co-stepper li { display: flex; flex-direction: column; align-items: center; gap: 5px; position: relative; }
 .co-stepper li { flex: 1; }
 .co-stepper li:not(:last-child)::after { content: ""; position: absolute; top: 15px; left: calc(50% + 18px); right: calc(-50% + 18px); height: 2px; background: var(--line); }
-.co-stepper li.active:not(:last-child)::after { background: var(--rose-gold); }
-.co-stepper .dot { width: 30px; height: 30px; border-radius: 3px; display: grid; place-items: center; background: #fff; border: 1.5px solid var(--line); color: var(--muted); font-weight: 600; font-size: 13px; position: relative; z-index: 1; }
+.co-stepper li.active:not(:last-child)::after { background: var(--maroon); }
+.co-stepper .dot { width: 30px; height: 30px; border-radius: 5px; display: grid; place-items: center; background: #fff; border: 1.5px solid var(--line); color: var(--muted); font-weight: 600; font-size: 13px; position: relative; z-index: 1; }
 .co-stepper li.active .dot { background: var(--maroon); border-color: var(--maroon); color: #fff; }
 .co-stepper .lbl { font-size: 11.5px; color: var(--muted); font-weight: 500; text-align: center; }
 .co-stepper li.active .lbl { color: var(--maroon); }
@@ -19,16 +19,16 @@
 .checkout-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
 @media (min-width: 900px) { .checkout-layout { grid-template-columns: 1.15fr .85fr; align-items: start; } }
 
-.step-num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 3px; background: var(--maroon); color: #fff; font-size: 13px; font-weight: 600; font-family: var(--font-body); }
+.step-num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 5px; background: var(--maroon); color: #fff; font-size: 13px; font-weight: 600; font-family: var(--font-body); }
 
 /* Order summary items */
 .co-items { display: flex; flex-direction: column; gap: 12px; margin-bottom: 6px; }
 .co-loading { color: var(--muted); font-size: 13px; }
 .co-line { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; }
-.co-line img { width: 52px; height: 66px; object-fit: cover; border-radius: 3px; background: var(--cream-2); }
+.co-line img { width: 52px; height: 66px; object-fit: cover; border-radius: 5px; background: var(--cream-2); }
 .co-line .nm { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .co-line .nm b { font-family: var(--font-body); font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.2; }
-.co-line .nm .qty { font-size: 11.5px; color: var(--muted); background: var(--cream-2); padding: 2px 9px; border-radius: 2px; width: fit-content; }
+.co-line .nm .qty { font-size: 11.5px; color: var(--muted); background: var(--cream-2); padding: 2px 9px; border-radius: 5px; width: fit-content; }
 .co-line .lt { font-weight: 600; color: var(--maroon); white-space: nowrap; }
 .co-tax { font-size: 11.5px; color: var(--muted); margin: 2px 0 10px; }
 
@@ -45,11 +45,11 @@
 /* Why list */
 .why-list { display: flex; flex-direction: column; gap: 12px; }
 .why-list li { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--ink); }
-.why-list li svg { width: 20px; height: 20px; color: var(--rose-gold); flex: 0 0 auto; }
+.why-list li svg { width: 20px; height: 20px; color: var(--maroon); flex: 0 0 auto; }
 
 /* Trust foot */
 .co-trustfoot { display: flex; align-items: center; gap: 12px; }
-.co-trustfoot svg { width: 30px; height: 30px; color: var(--rose-gold); flex: 0 0 auto; }
+.co-trustfoot svg { width: 30px; height: 30px; color: var(--maroon); flex: 0 0 auto; }
 .co-trustfoot b { display: block; font-size: 13.5px; color: var(--ink); }
 .co-trustfoot span { font-size: 12px; color: var(--muted); }
 
@@ -59,13 +59,13 @@
 
 /* ---- Order success / failed (payment/*.php) ---- */
 .order-result { max-width: 540px; margin: 0 auto; text-align: center; padding-top: 20px; }
-.result-badge { width: 88px; height: 88px; border-radius: 3px; margin: 0 auto 18px; display: grid; place-items: center; font-size: 42px; }
+.result-badge { width: 88px; height: 88px; border-radius: 5px; margin: 0 auto 18px; display: grid; place-items: center; font-size: 42px; }
 .result-badge.ok { background: #E8F5EC; color: #2E7D4F; animation: pop .5s cubic-bezier(.34,1.56,.64,1); }
 .result-badge.fail { background: #FDECEA; color: #C0392B; }
-@keyframes pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+@keyframes pop { from { opacity: 0; transform: scale(.92); } }
 .order-result h1 { font-size: clamp(1.8rem, 7vw, 2.4rem); }
 .order-result .lead { color: var(--muted); margin: 6px 0 4px; }
-.order-num { display: inline-block; margin-top: 10px; background: var(--soft-pink); color: var(--maroon); font-weight: 600; padding: 8px 16px; border-radius: 2px; }
+.order-num { display: inline-block; margin-top: 10px; background: var(--soft-pink); color: var(--maroon); font-weight: 600; padding: 8px 16px; border-radius: 5px; }
 .order-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 18px; text-align: left; margin-top: 22px; }
 .order-card h3 { font-size: 1.15rem; margin-bottom: 12px; font-family: var(--font-body); font-weight: 600; }
 .order-card .addr { color: var(--ink); font-size: 13.5px; line-height: 1.6; }
@@ -73,7 +73,7 @@
 @media (min-width: 560px) { .result-actions { flex-direction: row; justify-content: center; } }
 
 /* Online payment not yet configured */
-.radio-card.is-unavailable { opacity: .6; cursor: not-allowed; background: #F4F7F6; border-style: dashed; }
+.radio-card.is-unavailable { opacity: .6; cursor: not-allowed; background: #F8F3F7; border-style: dashed; }
 .radio-card.is-unavailable:hover { border-color: var(--line); }
 
 /* Promo code states */
@@ -85,3 +85,9 @@
 .promo-msg { margin-top: 10px; font-size: 12.5px; font-weight: 500; }
 .promo-msg.ok { color: #1E874B; }
 .promo-msg.bad { color: #C0384B; }
+
+/* computers: the Place Order bar lines up with the page instead of stretching across the screen */
+@media (min-width: 900px) {
+    #coBar { justify-content: space-between; padding-inline: max(32px, calc((100vw - 1176px) / 2)); }
+    #coBar .btn { flex: 0 0 300px; }
+}

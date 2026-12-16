@@ -1,17 +1,16 @@
 <?php
 /**
- * Page banner for storefront subpages: breadcrumb, large title and one line, left-aligned on a
- * bottle-green band that ends in the temple border.
+ * Title area for storefront subpages: breadcrumb, title and one line, kept slim.
  * Set before including (all optional except $ph_title):
  *   $ph_title    : main title text
- *   $ph_accent   : trailing word(s) shown in the accent colour (e.g. "Wishlist")
+ *   $ph_accent   : trailing word(s) added after the title (e.g. "Wishlist")
  *   $ph_eyebrow  : short line, used under the title when there is no $ph_sub
  *   $ph_sub      : subtitle line
  *   $ph_badge    : trusted raw HTML placed after the title (e.g. a live count chip)
  *   $ph_icon     : accepted for older pages, not shown
  *   $ph_crumbs   : [label => url|null] breadcrumb trail (Home is added automatically)
  *   $ph_compact  : bool — slimmer banner for task pages (checkout, search, listing)
- *   $ph_petals   : bool — large woven motif on the right (default on; off on cart, checkout and order pages)
+ *   $ph_petals   : bool — accepted for older pages, not shown
  * Variables are cleared after rendering so they never leak into the next include.
  */
 if (!defined('ROOT_PATH')) { require_once __DIR__ . '/../config/config.php'; }
@@ -22,10 +21,8 @@ $ph_sub     = ($ph_sub ?? '') !== '' ? $ph_sub : ($ph_eyebrow ?? '');
 $ph_badge   = $ph_badge ?? '';
 $ph_crumbs  = $ph_crumbs ?? [];
 $ph_compact = $ph_compact ?? false;
-$ph_petals  = $ph_petals ?? true;
 ?>
 <section class="lx-phero<?= $ph_compact ? ' lx-phero--compact' : '' ?>">
-    <?php if ($ph_petals) { echo lx_mandala('lx-phero-buta'); } ?>
     <div class="container lx-phero-inner">
         <nav class="lx-crumbs" aria-label="Breadcrumb">
             <a href="<?= url('') ?>">Home</a>

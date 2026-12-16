@@ -398,7 +398,7 @@ function fetch_products(string $tail = "WHERE p.status='active' ORDER BY p.creat
  * Out-of-stock products are included so the card can show the badge.
  */
 /** Products shown per "page" on the listing (more arrive via "Load more"). */
-const PRODUCTS_PER_PAGE = 24;
+const PRODUCTS_PER_PAGE = 20;
 
 /** Total rows a build_products_filter() tail would return (ORDER BY is ignored). */
 function count_products(string $tail, array $params = []): int {
@@ -1270,33 +1270,39 @@ function verify_csrf(?string $token): bool {
 }
 
 /* ---------------------------------------------------------------------------
- * Decorative SVG: motifs drawn on a weaver's graph, so every edge is a step
+ * Decorative SVG: the fan of saree pleats
  * ------------------------------------------------------------------------- */
 
-/** Path of a stepped rhombus ($n steps of $s units on every side) centred on $c,$c. */
-function woven_diamond(float $c, int $n, float $s): string {
-    return 'M' . ($c - $s / 2) . ' ' . ($c - $n * $s - $s / 2) . "h$s"
-         . str_repeat("v{$s}h$s", $n) . "v$s"
-         . str_repeat("h-{$s}v$s", $n) . "h-$s"
-         . str_repeat("v-{$s}h-$s", $n) . "v-$s"
-         . str_repeat("h{$s}v-$s", $n) . 'z';
-}
-
-/** Large woven buta: nested stepped rhombuses. Purely decorative, colour via currentColor. */
-function lx_mandala(string $class): string {
-    $rings = '';
-    foreach ([[15, .55], [12, .9], [8, .55], [5, .9]] as [$n, $o]) {
-        $rings .= '<path opacity="' . $o . '" d="' . woven_diamond(100, $n, 6) . '"/>';
+/** Large, faint fan of saree pleats in thin lines (empty photo areas, the menu's wedding tile). */
+function lx_mandala(string $class = ''): string {
+    $lines = '';
+    for ($deg = -75; $deg <= 75; $deg += 15) {
+        $x = 100 + 92 * sin(deg2rad($deg)); $y = 160 - 130 * cos(deg2rad($deg));
+        $lines .= sprintf('M100 160Q%.1f %.1f %.1f %.1f', 100 + ($x - 100) * .35, 160 - (160 - $y) * .6, $x, $y);
     }
-    return '<svg class="' . e($class) . '" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">'
-         . $rings . '<path fill="currentColor" stroke="none" d="' . woven_diamond(100, 2, 6) . '"/></svg>';
+    $hem = '';
+    foreach ([1, .9] as $k) {
+        for ($deg = -75; $deg <= 75; $deg += 3) {   // small steps = a smooth curve
+            $hem .= sprintf('%s%.1f %.1f', $deg === -75 ? 'M' : 'L', 100 + 92 * $k * sin(deg2rad($deg)), 160 - 130 * $k * cos(deg2rad($deg)));
+        }
+    }
+    return '<svg class="' . e($class) . '" viewBox="0 0 200 180" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="' . $lines . $hem . '"/></svg>';
 }
 
-/** Small woven buta (the store's mark next to its name). */
+/** Small fan of saree pleats (the store's mark next to its name). */
+/** The palace doorway (a cusped "jharokha" arch), 300 × 410. The same shape is --arch in main.css and admin.css. */
+function lx_arch_path(): string {
+    return 'M0 410V150A46 46 0 0 1 22 92A47 47 0 0 1 66 46A46 46 0 0 1 118 22C132 19 144 12 150 0C156 12 168 19 182 22A46 46 0 0 1 234 46A47 47 0 0 1 278 92A46 46 0 0 1 300 150V410Z';
+}
+
+/** The doorway as one thin line, laid over an arched photo; motion.css draws it in. */
+function lx_arch_line(string $class = ''): string {
+    return '<svg class="' . e($class) . '" viewBox="0 0 300 410" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true"><path pathLength="1" d="' . lx_arch_path() . '"/></svg>';
+}
+
 function lx_lotus(string $class = '', bool $outline = false): string {
-    $paint = $outline ? 'fill="none" stroke="currentColor" stroke-width="1"' : 'fill="currentColor" fill-rule="evenodd"';
-    return '<svg class="' . e($class) . '" viewBox="0 0 30 30" ' . $paint . ' aria-hidden="true">'
-         . '<path d="' . woven_diamond(15, 5, 2.6) . woven_diamond(15, 3, 2.6) . '"/><path d="' . woven_diamond(15, 1, 2.6) . '"/></svg>';
+    return '<svg class="' . e($class) . '" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="' . ($outline ? '1' : '1.7') . '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+         . '<path pathLength="1" d="M15 26V5M15 26C13.5 18 11 11.5 7.8 7M15 26C16.5 18 19 11.5 22.2 7M15 26C11.5 20.5 7 16 2.5 13.5M15 26C18.5 20.5 23 16 27.5 13.5M2.5 13.5C3.6 10.6 5.4 8.4 7.8 7C9.8 5.6 12.2 5 15 5S20.2 5.6 22.2 7C24.6 8.4 26.4 10.6 27.5 13.5"/></svg>';
 }
 /* ---------------------------------------------------------------------------
  * Integration readiness

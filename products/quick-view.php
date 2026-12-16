@@ -37,7 +37,7 @@ ob_start(); ?>
         <?php endif; ?>
         <p class="qv-price">
             <b><?= money($p['selling_price']) ?></b>
-            <?php if ($pct > 0): ?><s><?= money($p['mrp']) ?></s> <em><?= $pct ?>% OFF</em><?php endif; ?>
+            <?php if ($pct > 0): ?><s><?= money($p['mrp']) ?></s> <em><?= $pct ?>% off</em><?php endif; ?>
         </p>
         <?php if (!empty($p['short_description'])): ?><p class="qv-desc"><?= e($p['short_description']) ?></p><?php endif; ?>
         <ul class="qv-attrs">

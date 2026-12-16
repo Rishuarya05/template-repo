@@ -12,7 +12,7 @@ $config = [
     'webhook_secret' => 'YOUR_WEBHOOK_SECRET',           // for verifying webhook signature
     'currency'       => 'INR',
     'company_name'   => store_name(),
-    'theme_color'    => '#114A3A',
+    'theme_color'    => '#4A1E40',
 ];
 
 // Real values go in config/razorpay-config.local.php — it is never committed to git (see .gitignore).

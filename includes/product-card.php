@@ -30,17 +30,22 @@ $hoverImg   = ($hoverRaw !== '' && $hoverRaw !== trim((string)($p['primary_image
             <?php endif; ?>
         </a>
 
-        <!-- corner badges (top-left, stacked) -->
+        <!-- one small tag (top-left) -->
         <div class="pc-badges">
             <?php if ($out): ?>
                 <span class="pc-badge pc-badge--out">Sold out</span>
             <?php elseif ($isNew): ?>
                 <span class="pc-badge pc-badge--new">New</span>
             <?php endif; ?>
-            <?php if ($pct > 0): ?>
-                <span class="pc-badge pc-badge--off"><?= $pct ?>% off</span>
-            <?php endif; ?>
         </div>
+
+        <?php if ($rating['count'] > 0): ?>
+            <span class="pc-rating" title="<?= number_format($rating['stars'], 1) ?> out of 5 from <?= $rating['count'] ?> review<?= $rating['count'] === 1 ? '' : 's' ?>">
+                <b><?= number_format($rating['stars'], 1) ?></b>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <span>(<?= $rating['count'] ?>)</span>
+            </span>
+        <?php endif; ?>
 
         <!-- wishlist heart / remove (top-right) -->
         <?php if ($context === 'wishlist'): ?>
@@ -58,7 +63,7 @@ $hoverImg   = ($hoverRaw !== '' && $hoverRaw !== trim((string)($p['primary_image
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
 
-        <!-- add to cart (strip along the foot of the photo; a square button on phones) -->
+        <!-- add to cart (slides up over the foot of the photo; a round button on phones) -->
         <?php if (!$out): ?>
             <button class="pc-add" data-add-cart="<?= $pid ?>" data-id="<?= $pid ?>" aria-label="Add <?= e($p['name']) ?> to cart">
                 <span class="pc-add-ico">
@@ -76,17 +81,11 @@ $hoverImg   = ($hoverRaw !== '' && $hoverRaw !== trim((string)($p['primary_image
         <div class="price-block">
             <div class="price-row">
                 <span class="price-now"><?= money($p['selling_price']) ?></span>
-                <?php if ($rating['count'] > 0): ?>
-                <span class="pc-rating" title="<?= number_format($rating['stars'], 1) ?> out of 5 from <?= $rating['count'] ?> review<?= $rating['count'] === 1 ? '' : 's' ?>">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                    <b><?= number_format($rating['stars'], 1) ?></b>
-                    <span>(<?= $rating['count'] ?>)</span>
-                </span>
+                <?php if ($pct > 0): ?>
+                    <span class="price-mrp"><?= money($p['mrp']) ?></span>
+                    <span class="price-off"><?= $pct ?>% off</span>
                 <?php endif; ?>
             </div>
-            <?php if ($pct > 0): ?>
-                <span class="price-mrp"><?= money($p['mrp']) ?></span>
-            <?php endif; ?>
         </div>
         <?php if ($show_stock && $low): ?>
             <span class="stock-pill low">Only <?= $stock ?> left</span>

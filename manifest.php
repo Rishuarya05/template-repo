@@ -9,8 +9,8 @@ echo json_encode([
     'start_url'        => url(''),
     'scope'            => url(''),
     'display'          => 'standalone',
-    'background_color' => '#F3F7F4',
-    'theme_color'      => '#0E3B2E',
+    'background_color' => '#FFFFFF',
+    'theme_color'      => '#4A1E40',
     'icons'            => [
         ['src' => asset('images/icon-192.png'), 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any'],
         ['src' => asset('images/icon-512.png'), 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any maskable'],

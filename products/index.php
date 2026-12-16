@@ -27,23 +27,21 @@ $page_title    = ($catName ?: 'All Sarees') . ' — ' . store_name();
 $page_css      = [url('products/product.css')];
 $page_js       = [url('products/product.js')];
 $active_nav    = 'shop';
+$body_class    = 'page-shop';
 $header_variant = 'title';
 $header_title   = $catName ?: 'All Sarees';
 require_once __DIR__ . '/../includes/header.php';
 
 $ph_title   = $catName ?: 'All';
 $ph_accent  = $catName ? '' : 'Sarees';
-$ph_eyebrow = 'The ' . store_name() . ' Collection';
-$ph_sub     = $products
-    ? $total . ' handpicked ' . ($total === 1 ? 'saree' : 'sarees') . ' to explore'
-    : 'New sarees are on the loom — check back soon';
+$ph_sub     = $products ? '' : 'New sarees are on the loom — check back soon';
 $ph_crumbs  = $catName ? ['Shop' => url('products/'), $catName => null] : ['Shop' => null];
 $ph_compact = true;
 include __DIR__ . '/../includes/page-hero.php';
 ?>
 
-<!-- Filter tiles -->
-<div class="filter-bar">
+<!-- Filters and sorting in one slim row (two rows on phones) -->
+<div class="shop-tools">
     <div class="container">
         <div class="filter-tiles">
             <button class="filter-tile" type="button" data-open-filters>
@@ -67,12 +65,6 @@ include __DIR__ . '/../includes/page-hero.php';
                 <span class="ft-label">Price</span><span class="ft-value"><?= e($priceVal) ?></span>
             </button>
         </div>
-    </div>
-</div>
-
-<!-- Sort bar -->
-<div class="sort-strip">
-    <div class="container">
         <div class="sort-bar">
             <span class="sort-label">Sort by</span>
             <?php foreach ($sortLabels as $key => $label): ?>

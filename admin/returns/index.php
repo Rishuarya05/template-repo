@@ -100,7 +100,7 @@ require_once ROOT_PATH . '/includes/admin-header.php';
             <form method="post" class="enq-actions">
                 <?= csrf_field() ?>
                 <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
-                <input name="admin_note" value="<?= e($r['admin_note'] ?? '') ?>" placeholder="Note to customer (optional)" style="flex:1 1 240px;padding:8px 12px;border:1px solid #D1DED8;border-radius:10px;">
+                <input name="admin_note" value="<?= e($r['admin_note'] ?? '') ?>" placeholder="Note to customer (optional)" style="flex:1 1 240px;padding:8px 12px;border:1px solid #DDD2DA;border-radius:10px;">
                 <?php if ($r['status'] === 'requested'): ?><button class="btn btn-sm btn-primary" name="do" value="approve">Approve</button><?php endif; ?>
                 <button class="btn btn-sm btn-outline" name="do" value="refunded" data-confirm="Mark as refunded? Do this after the money has been sent back<?= $cod ? ' (bank transfer / UPI)' : ' — for online payments use the Refund button on the order page first' ?>.">Mark refunded</button>
                 <button class="btn btn-sm btn-outline" style="color:#C0384B" name="do" value="reject">Decline</button>

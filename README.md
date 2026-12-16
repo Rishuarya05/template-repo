@@ -3,8 +3,8 @@
 A mobile-first saree store built with **plain PHP + MySQL + vanilla HTML/CSS/JS** (no React, no Tailwind). Includes a full storefront, customer accounts, Razorpay payments, Shiprocket shipping, order tracking, and a complete admin panel.
 
 - **Name:** "XYZ" until you set yours in Admin → Settings → Website → Store name
-- **Theme:** bottle green · rani pink · pale green · zari
-- **Type:** Rozha One (display) + Anek Latin (body)
+- **Theme:** white with deep plum and champagne gold; compact, classic layout with smooth motion
+- **Type:** Gilda Display for titles, Figtree for everything else
 - **Stack:** PHP 8.x, MySQL/MariaDB, no build step
 
 ---

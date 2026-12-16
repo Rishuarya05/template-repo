@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif (!mail_ready()) {
             $errors[] = 'Save a Gmail address and App Password first.';
         } else {
-            $html = mail_layout('Test email', '<p>This is a test from your ' . e(store_name()) . ' store. If you can read this, password-reset links, order confirmations and every other store email will reach your customers too.</p><p style="color:#678075;font-size:13px;">Sent ' . e(date('d M Y, h:i A')) . '.</p>');
+            $html = mail_layout('Test email', '<p>This is a test from your ' . e(store_name()) . ' store. If you can read this, password-reset links, order confirmations and every other store email will reach your customers too.</p><p style="color:#71666E;font-size:13px;">Sent ' . e(date('d M Y, h:i A')) . '.</p>');
             try {
                 smtp_send(mail_config(), $to, '', 'Test email from your ' . store_name() . ' store', $html, 'This is a test from your ' . store_name() . ' store. If you can read this, store emails work.');
                 $_SESSION['mail_test'] = ['ok', 'Gmail accepted the test email for ' . $to . '. Check that inbox (and the Spam / Promotions folders) in a minute.', ''];

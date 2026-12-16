@@ -1,7 +1,7 @@
 <?php
 /**
- * Side panel of the log in / sign up pages: one saree photo above a green block that ends in the temple
- * border (a slim green band on phones). Set $as_title and $as_line first. The pages' stylesheet puts this
+ * Side panel of the log in / sign up pages: one saree photo with a line under it
+ * (just the line on phones). Set $as_title and $as_line first. The pages' stylesheet puts this
  * panel and the form side by side on wider screens.
  */
 if (!defined('ROOT_PATH')) { exit; }
@@ -13,7 +13,8 @@ try {
 } catch (Throwable $e) { /* catalogue not ready */ }
 ?>
 <div class="auth-hero">
-    <?php if ($as_photo !== ''): ?><div class="ah-photo" data-curtain="6" aria-hidden="true"><img src="<?= e($as_photo) ?>" alt=""></div><?php endif; ?>
+    <canvas class="silk" data-silk="jamun" aria-hidden="true"></canvas>
+    <?php if ($as_photo !== ''): ?><div class="ah-photo" aria-hidden="true"><span class="ah-arch"><img src="<?= e($as_photo) ?>" alt=""></span><?= lx_arch_line('ah-line-art') ?></div><?php endif; ?>
     <div class="ah-copy">
         <p class="ah-title"><?= e($as_title ?? store_name()) ?></p>
         <p class="ah-line"><?= e($as_line ?? '') ?></p>

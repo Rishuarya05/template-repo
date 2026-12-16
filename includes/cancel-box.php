@@ -10,33 +10,33 @@ $cbPaid    = $order['payment_status'] === 'paid' && $cbGateway !== 'cod';
 $cbShipped = in_array($order['order_status'], ['shipped'], true) || ($shipment && in_array($shipment['status'], ['picked_up', 'in_transit', 'out_for_delivery'], true));
 ?>
 <style>
-.cancel-card { margin: 0 0 16px; padding: 18px 20px; border-radius: 18px; background: #fff; border: 1px solid #D7E2DD; box-shadow: 0 10px 26px -20px rgba(17,74,58,.35); }
+.cancel-card { margin: 0 0 16px; padding: 18px 20px; border-radius: 8px; background: #fff; border: 1px solid #E1D8DE; box-shadow: 0 10px 26px -20px rgba(34, 25, 31,.35); }
 .cancel-card summary { list-style: none; display: flex; align-items: center; gap: 12px; cursor: pointer; }
 .cancel-card summary::-webkit-details-marker { display: none; }
-.cancel-card .cc-ic { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 12px; display: grid; place-items: center; background: #FCE8EB; color: #B3324A; }
+.cancel-card .cc-ic { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 5px; display: grid; place-items: center; background: #FCE8EB; color: #B3324A; }
 .cancel-card .cc-txt { flex: 1; min-width: 0; }
-.cancel-card .cc-txt b { display: block; font-size: 15px; color: #0E261F; }
-.cancel-card .cc-txt small { display: block; font-size: 13px; color: #678075; margin-top: 2px; }
-.cancel-card .cc-open { flex: 0 0 auto; padding: 9px 16px; border-radius: 999px; border: 1.5px solid #E6B0AA; color: #B3324A; font-weight: 600; font-size: 13px; background: #fff; }
+.cancel-card .cc-txt b { display: block; font-size: 15px; color: #2B1F28; }
+.cancel-card .cc-txt small { display: block; font-size: 13px; color: #71666E; margin-top: 2px; }
+.cancel-card .cc-open { flex: 0 0 auto; padding: 9px 16px; border-radius: 4px; border: 1.5px solid #E6B0AA; color: #B3324A; font-weight: 600; font-size: 13px; background: #fff; }
 .cancel-card[open] .cc-open { display: none; }
-.cancel-card form { margin-top: 16px; padding-top: 16px; border-top: 1px dashed #D7E2DD; display: grid; gap: 12px; }
-.cancel-card label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #60786E; }
-.cancel-card select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid #D3DDD8; background: #FBFDFC; font: inherit; font-size: 14px; }
-.cancel-card .cc-money { padding: 12px 14px; border-radius: 12px; background: #F2F7F5; font-size: 13.5px; line-height: 1.55; color: #0E261F; }
+.cancel-card form { margin-top: 16px; padding-top: 16px; border-top: 1px dashed #E1D8DE; display: grid; gap: 12px; }
+.cancel-card label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #695F66; }
+.cancel-card select { width: 100%; padding: 12px 14px; border-radius: 5px; border: 1px solid #DED2DA; background: #FDFAFC; font: inherit; font-size: 14px; }
+.cancel-card .cc-money { padding: 12px 14px; border-radius: 5px; background: #F8F5F6; font-size: 13.5px; line-height: 1.55; color: #2B1F28; }
 .cancel-card .cc-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.cancel-card .cc-go { flex: 1 1 180px; padding: 13px 18px; border: 0; border-radius: 999px; background: #B3324A; color: #fff; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; }
-.cancel-card .cc-go:hover { background: #196C54; }
-.cancel-card .cc-keep { flex: 1 1 140px; padding: 12px 18px; border-radius: 999px; border: 1.5px solid #B2C0BA; background: #fff; color: #114A3A; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; }
+.cancel-card .cc-go { flex: 1 1 180px; padding: 13px 18px; border: 0; border-radius: 4px; background: #B3324A; color: #fff; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; }
+.cancel-card .cc-go:hover { background: #2A1E26; }
+.cancel-card .cc-keep { flex: 1 1 140px; padding: 12px 18px; border-radius: 4px; border: 1.5px solid #BDB5BB; background: #fff; color: #22191F; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; }
 @media (max-width: 480px) {   /* phones: the button drops under the text instead of squeezing it */
     .cancel-card { padding: 16px; }
     .cancel-card summary { flex-wrap: wrap; }
     .cancel-card .cc-txt { flex: 1 1 calc(100% - 52px); }
     .cancel-card .cc-open { flex: 1 1 100%; text-align: center; }
 }
-.cancel-note { margin: 0 0 16px; padding: 14px 18px; border-radius: 16px; background: #F2F7F5; border: 1px solid #D7E2DD; font-size: 13.5px; color: #3B4842; line-height: 1.55; }
-.cancel-flash { margin: 0 0 16px; padding: 14px 18px; border-radius: 16px; font-size: 14px; line-height: 1.55; }
+.cancel-note { margin: 0 0 16px; padding: 14px 18px; border-radius: 8px; background: #F8F5F6; border: 1px solid #E1D8DE; font-size: 13.5px; color: #2A1E26; line-height: 1.55; }
+.cancel-flash { margin: 0 0 16px; padding: 14px 18px; border-radius: 8px; font-size: 14px; line-height: 1.55; }
 .cancel-flash.ok { background: #E7F4EC; color: #1E6B45; border: 1px solid #C3E3CF; }
-.cancel-flash.bad { background: #FDE9EC; color: #1E735B; border: 1px solid #F5D6E1; }
+.cancel-flash.bad { background: #FDE9EC; color: #2A1E26; border: 1px solid #F7EFF5; }
 </style>
 <?php if (!empty($_SESSION['flash_type'])): ?>
     <p class="cancel-flash <?= $_SESSION['flash_type'] === 'ok' ? 'ok' : 'bad' ?>" role="status"><?= e((string)($_SESSION['flash'] ?? '')) ?></p>

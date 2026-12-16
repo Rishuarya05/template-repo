@@ -58,11 +58,11 @@ if (PHP_SAPI !== 'cli') {
                 $brand = '';
                 try { if (function_exists('store_name') && isset($GLOBALS['pdo'])) { $brand = htmlspecialchars(store_name(), ENT_QUOTES, 'UTF-8'); } } catch (Throwable $e) {}
                 echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>We\'ll be right back</title>'
-                   . '<body style="margin:0;background:#F3F7F4"><div style="font-family:Arial,sans-serif;max-width:520px;margin:12vh auto;padding:0 24px;color:#14231D">'
-                   . ($brand !== '' ? '<div style="font-family:Georgia,serif;font-weight:bold;font-size:30px;color:#0E3B2E">' . $brand . '</div>' : '')
-                   . '<h1 style="font-family:Georgia,serif;font-size:30px;margin:28px 0 10px;color:#0E3B2E">Something went wrong on our side</h1>'
-                   . '<p style="color:#55675F;line-height:1.6">Please refresh the page in a moment. If it keeps happening, write to us. Your bag is saved.</p>'
-                   . '<p><a href="/" style="display:inline-block;margin-top:14px;padding:13px 26px;background:#C8195F;color:#fff;text-decoration:none;font-weight:bold">Back to the store</a></p></div></body>';
+                   . '<body style="margin:0;background:#FFFFFF"><div style="font-family:Arial,sans-serif;max-width:520px;margin:12vh auto;padding:0 24px;color:#2B1F28">'
+                   . ($brand !== '' ? '<div style="font-family:Georgia,serif;font-weight:bold;font-size:30px;color:#2B1F28">' . $brand . '</div>' : '')
+                   . '<h1 style="font-family:Georgia,serif;font-size:30px;margin:28px 0 10px;color:#2B1F28">Something went wrong on our side</h1>'
+                   . '<p style="color:#75676F;line-height:1.6">Please refresh the page in a moment. If it keeps happening, write to us. Your bag is saved.</p>'
+                   . '<p><a href="/" style="display:inline-block;margin-top:14px;padding:13px 26px;border-radius:8px;background:#4A1E40;color:#fff;text-decoration:none;font-weight:bold">Back to the store</a></p></div></body>';
             }
         });
     }

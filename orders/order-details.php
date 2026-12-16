@@ -130,7 +130,7 @@ include __DIR__ . '/../includes/page-hero.php';
                         <label for="rrDesc">Tell us more</label>
                         <textarea class="form-textarea" id="rrDesc" name="description" maxlength="2000" placeholder="What went wrong? Photos can be shared with our team after we contact you."></textarea>
                     </div>
-                    <p class="form-hint">Sarees must be unused, with tags and the blouse piece intact. See our <a href="<?= url('legal/return-refund-policy.php') ?>" style="color:var(--rose-gold);font-weight:600;">return policy</a>.</p>
+                    <p class="form-hint">Sarees must be unused, with tags and the blouse piece intact. See our <a href="<?= url('legal/return-refund-policy.php') ?>" style="color:var(--maroon);font-weight:600;">return policy</a>.</p>
                     <button class="btn btn-primary btn-block" type="submit">Request return</button>
                 </form>
             </details>

@@ -33,7 +33,7 @@ $onlinePay    = razorpay_ready();
 <section class="circle" id="letters">
     <div class="container circle-inner">
         <div class="circle-copy">
-            <h2 class="circle-title" data-split-reveal>Letters from <?= e(store_name()) ?></h2>
+            <h2 class="circle-title">Letters from <?= e(store_name()) ?></h2>
             <p>New sarees before they go up, how to drape the tricky ones, and the odd early price. Now and then, never daily.</p>
         </div>
         <form class="circle-form" method="post" action="<?= url('newsletter/subscribe.php') ?>" data-newsletter novalidate>
@@ -43,7 +43,7 @@ $onlinePay    = razorpay_ready();
             <input class="circle-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="circle-field">
                 <input id="circleEmail" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
-                <button class="btn btn-rani" type="submit">Write to me</button>
+                <button class="btn btn-primary" type="submit">Write to me</button>
             </div>
             <p class="circle-msg<?= $nl_flash ? ' ' . e($nl_flash[0]) : '' ?>" role="status" aria-live="polite"><?= $nl_flash ? e($nl_flash[1]) : 'Unsubscribe in one click, anytime.' ?></p>
         </form>
@@ -132,25 +132,25 @@ $onlinePay    = razorpay_ready();
 
 <!-- Bottom mobile navigation -->
 <nav class="bottom-nav" aria-label="Primary">
-    <a href="<?= url('') ?>" class="<?= $active_nav === 'home' ? 'active' : '' ?>">
+    <a href="<?= url('') ?>" class="<?= $active_nav === 'home' ? 'active' : '' ?>"><?= $active_nav === 'home' ? '<i class="dock-spot"></i>' : '' ?>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>
         Home
     </a>
-    <a href="<?= url('products/') ?>" class="<?= $active_nav === 'shop' ? 'active' : '' ?>">
+    <a href="<?= url('products/') ?>" class="<?= $active_nav === 'shop' ? 'active' : '' ?>"><?= $active_nav === 'shop' ? '<i class="dock-spot"></i>' : '' ?>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
         Categories
     </a>
-    <a href="<?= url('wishlist/') ?>" class="<?= $active_nav === 'wishlist' ? 'active' : '' ?>">
+    <a href="<?= url('wishlist/') ?>" class="<?= $active_nav === 'wishlist' ? 'active' : '' ?>"><?= $active_nav === 'wishlist' ? '<i class="dock-spot"></i>' : '' ?>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.5 8.2 3.4 4.5 7 4.5c2.1 0 3.6 1.1 5 3 1.4-1.9 2.9-3 5-3 3.6 0 5.5 3.7 4.3 6.9-1.8 4.5-9.3 9.1-9.3 9.1Z"/></svg>
         <span class="nav-badge wishlist-count">0</span>
         Wishlist
     </a>
-    <a href="<?= url('cart/') ?>" class="<?= $active_nav === 'cart' ? 'active' : '' ?>">
+    <a href="<?= url('cart/') ?>" class="<?= $active_nav === 'cart' ? 'active' : '' ?>"><?= $active_nav === 'cart' ? '<i class="dock-spot"></i>' : '' ?>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
         <span class="nav-badge cart-count">0</span>
         Cart
     </a>
-    <a href="<?= url('profile/') ?>" class="<?= $active_nav === 'account' ? 'active' : '' ?>">
+    <a href="<?= url('profile/') ?>" class="<?= $active_nav === 'account' ? 'active' : '' ?>"><?= $active_nav === 'account' ? '<i class="dock-spot"></i>' : '' ?>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 19a6.5 6.5 0 0 1 13 0"/></svg>
         Profile
     </a>
@@ -160,6 +160,8 @@ $onlinePay    = razorpay_ready();
 <script src="<?= asset('js/lux.js') ?>"></script>
 <script src="<?= asset('js/commerce.js') ?>"></script>
 <script src="<?= asset('js/couture.js') ?>"></script>
+<script src="<?= asset('js/silk.js') ?>"></script>
+<script src="<?= asset('js/motion.js') ?>"></script>
 <script src="<?= asset('js/install.js') ?>"></script>
 <script>/* store automation heartbeat — see cron/tick.php */(function(){try{var k="xy_tick",n=Date.now();if(n-(+localStorage.getItem(k)||0)>6e5&&navigator.sendBeacon){localStorage.setItem(k,n);navigator.sendBeacon((window.AG_BASE||"")+"/cron/tick.php");}}catch(e){}})();</script>
 <?php foreach ($page_js as $js): ?>

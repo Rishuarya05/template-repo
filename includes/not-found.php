@@ -16,18 +16,17 @@ $active_nav     = '';
 require ROOT_PATH . '/includes/header.php';
 ?>
 <section class="lx-phero nf-hero">
-    <?= lx_mandala('lx-phero-buta') ?>
     <div class="container lx-phero-inner">
         <span class="nf-code" aria-hidden="true">4<span><?= lx_lotus('nf-lotus') ?></span>4</span>
         <h1 class="lx-phero-title"><?= e($nf_title) ?></h1>
         <p class="lx-phero-sub"><?= e($nf_message) ?></p>
         <div class="nf-actions">
-            <a class="btn btn-rani btn-lux" href="<?= url('products/') ?>">Explore Sarees</a>
+            <a class="btn btn-primary btn-lux" href="<?= url('products/') ?>">Explore Sarees</a>
             <a class="btn btn-onink" href="<?= url('') ?>">Back to Home</a>
         </div>
         <form class="nf-search" action="<?= url('search/') ?>" method="get" role="search">
             <input type="search" name="q" placeholder="Search for silk, Banarasi, wedding…" aria-label="Search sarees">
-            <button class="btn btn-rani btn-sm" type="submit">Search</button>
+            <button class="btn btn-primary btn-sm" type="submit">Search</button>
         </form>
     </div>
 </section>

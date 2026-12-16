@@ -158,7 +158,7 @@
                 description: 'Order ' + order.order_number,
                 order_id: res.razorpay_order_id,
                 prefill: { name: fd.get('full_name'), contact: fd.get('phone'), email: fd.get('email') || '' },
-                theme: { color: '#0E3B2E' },
+                theme: { color: '#4A1E40' },
                 handler: function (response) { verifyPayment(response, order); },
                 modal: { ondismiss: function () { busy(false); showError('Payment cancelled. You can try again.'); } }
             };

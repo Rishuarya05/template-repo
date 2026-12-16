@@ -19,7 +19,7 @@ $active_nav = $active_nav ?? '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
     <script src="<?= asset('js/no-zoom.js') ?>" defer></script>
-    <meta name="theme-color" content="#0E3B2E">
+    <meta name="theme-color" content="#FFFFFF">
     <meta name="description" content="<?= e($page_desc) ?>">
     <meta name="csrf" content="<?= e(csrf_token()) ?>">
     <script>/* attach the CSRF token to every same-site POST made by the store's scripts */(function(){var m=document.querySelector('meta[name="csrf"]');if(!m||!window.fetch)return;var tok=m.content,f=window.fetch;window.fetch=function(u,o){try{o=o||{};var meth=String(o.method||'GET').toUpperCase(),s=typeof u==='string'?u:(u&&u.url)||'';if(meth==='POST'&&(s.charAt(0)==='/'||s.indexOf(location.origin)===0)){var h=new Headers(o.headers||{});if(!h.has('X-CSRF-Token'))h.set('X-CSRF-Token',tok);o.headers=h;}}catch(e){}return f.call(this,u,o);};})();</script>
@@ -64,8 +64,8 @@ $active_nav = $active_nav ?? '';
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <?php /* loaded without blocking the page: a slow font server must never keep the store blank */ ?>
-    <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..700&family=Rozha+One&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..700&family=Rozha+One&display=swap" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Gilda+Display&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Gilda+Display&display=swap" rel="stylesheet"></noscript>
 
     <link rel="stylesheet" href="<?= asset('css/main.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/components.css') ?>">
@@ -75,12 +75,12 @@ $active_nav = $active_nav ?? '';
     <link rel="stylesheet" href="<?= asset('css/lux.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/couture.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/mobile.css') ?>">
+    <link rel="stylesheet" href="<?= asset('css/motion.css') ?>">
 
     <script>
         document.documentElement.classList.add('js');
         window.AG_BASE = "<?= e(rtrim(BASE_URL, '/')) ?>";
         window.AG_STORE = <?= json_encode(store_name(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?>;
-        try { if (sessionStorage.getItem('xy_intro')) { document.documentElement.classList.add('no-intro'); }<?= ($active_nav ?? '') !== 'home' ? " else { sessionStorage.setItem('xy_intro', '1'); }" : '' ?> } catch (e) {}
     </script>
 </head>
 <body class="<?= e($body_class) ?>"
@@ -92,13 +92,6 @@ $active_nav = $active_nav ?? '';
       data-mirror-wish="<?= e(json_encode($ag_mirror['wish'])) ?>"
 <?php endif; ?>
       data-active="<?= e($active_nav) ?>">
-
-<?php if (($active_nav ?? '') === 'home'): /* welcome screen: woven strips that part; only when a visit starts on the homepage, never in front of a product or checkout */ ?>
-<div class="lx-intro" aria-hidden="true" onpointerdown="this.classList.add('done')">
-    <div class="wv"><?= str_repeat('<i></i>', 8) ?></div>
-    <div class="lx-intro-mark"><?= lx_lotus('lx-intro-buta') ?><span><?= e(store_name()) ?></span></div>
-</div>
-<?php endif; ?>
 
 <?php include __DIR__ . '/navbar.php'; ?>
 

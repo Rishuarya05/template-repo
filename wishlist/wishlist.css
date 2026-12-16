@@ -11,14 +11,14 @@
 .page-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .page-head-icon {
     width: 44px; height: 44px; flex: 0 0 auto;
-    border-radius: 3px; display: grid; place-items: center;
+    border-radius: 5px; display: grid; place-items: center;
     background: var(--soft-pink); color: var(--maroon);
     box-shadow: var(--shadow-sm);
 }
 .page-head-icon svg { width: 22px; height: 22px; }
 .page-head-txt { min-width: 0; }
 .page-head-title {
-    font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.1;
+    font-size: 22px; line-height: 1.2;
     display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
 }
 .page-head-title .tag-count { transform: translateY(-1px); }
@@ -35,9 +35,9 @@
    in a white circle to match the mockup (tap the heart to un-save). */
 #wishlistGrid .wish-btn[data-wish-remove] {
     background: rgba(255, 255, 255, .94);
-    color: var(--maroon);
+    color: #4A1E40;
 }
-#wishlistGrid .wish-btn[data-wish-remove]:hover { color: #C0384B; background: #fff; }
+#wishlistGrid .wish-btn[data-wish-remove]:hover { color: #A93A2F; background: #fff; }
 #wishlistGrid .wish-btn[data-wish-remove] svg { display: none; }
 #wishlistGrid .wish-btn[data-wish-remove]::before {
     content: ""; width: 18px; height: 18px; background: currentColor;
@@ -48,7 +48,7 @@
 /* Full-width ghost "Add to cart" for the wishlist card CTA */
 #wishlistGrid .card-cta .btn-primary {
     background: #fff; color: var(--maroon);
-    border: 1.5px solid var(--rose-gold); box-shadow: none;
+    border: 1.5px solid var(--maroon); box-shadow: none;
 }
 #wishlistGrid .card-cta .btn-primary:hover {
     background: var(--soft-pink); border-color: var(--maroon);
@@ -56,11 +56,11 @@
 
 /* ---------- Multi-select mode (cosmetic toggle) ---------- */
 #wishlistGrid.selecting .product-card {
-    outline: 2px dashed var(--rose-gold); outline-offset: 3px;
+    outline: 2px dashed var(--maroon); outline-offset: 3px;
 }
 #wishlistGrid.selecting .wish-btn[data-wish-remove] {
     background: var(--maroon); color: #fff;
 }
 
 /* ---------- Empty state art tint ---------- */
-.wishlist-empty .art { color: var(--rose-gold); }
+.wishlist-empty .art { color: var(--maroon); }

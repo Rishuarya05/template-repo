@@ -9,11 +9,11 @@ $cats = db()->query(
        FROM categories c WHERE c.status = 'active' AND c.parent_id IS NULL ORDER BY c.sort_order, c.id"
 )->fetchAll();
 
-$arrivals = fetch_products("WHERE p.status='active' ORDER BY p.created_at DESC, p.id DESC", [], 7);   // one large lead + a block of six
+$arrivals = fetch_products("WHERE p.status='active' ORDER BY p.created_at DESC, p.id DESC", [], 8);   // one row that scrolls sideways
 
 $best = home_best_products();   // Admin → Homepage sections (automatic: Featured sarees)
 
-// Hero slider — active top banners (none = the built-in headline with columns of real sarees)
+// Hero slider — active top banners (none = the built-in hero: a flowing saree behind a ring of real sarees)
 $bannerLive  = "status='active' AND (starts_at IS NULL OR starts_at <= NOW()) AND (ends_at IS NULL OR ends_at > NOW())";
 $heroBanners = db()->query("SELECT * FROM banners WHERE $bannerLive AND position='home_top' ORDER BY sort_order, id LIMIT 5")->fetchAll();
 $heroBuiltIn = !$heroBanners;
@@ -59,11 +59,16 @@ try {
     )->fetchAll();
 } catch (Throwable $e) { $patrons = []; }
 
-// Photos for the built-in hero and the craft strip: real sarees from the catalogue
+// Photos for the built-in hero (and the occasion rows while a category has no photo): real sarees from the catalogue
 $heroPhotos = [];
 foreach (fetch_products("WHERE p.status='active' ORDER BY p.is_featured DESC, p.id DESC", [], 18) as $hp) {
-    if (trim((string)($hp['primary_image'] ?? '')) !== '') { $heroPhotos[] = [image_url($hp['primary_image'], $hp['name'], (int)$hp['id']), (int)$hp['id'], $hp['name']]; }
+    if (trim((string)($hp['primary_image'] ?? '')) !== '') { $heroPhotos[] = [image_url($hp['primary_image'], $hp['name'], (int)$hp['id']), (int)$hp['id'], $hp['name'], $hp['selling_price'], saree_tone((string)($hp['color'] ?? '') . ' ' . $hp['name'])]; }
 }
+
+// open on the richest colour of the six
+$rich = [];
+foreach (array_slice($heroPhotos, 0, 6) as $k => $hp) { $rgb = sscanf($hp[4], '#%02x%02x%02x'); $rich[$k] = max($rgb) - min($rgb); }
+if ($rich) { $k = array_search(max($rich), $rich, true); array_unshift($heroPhotos, array_splice($heroPhotos, $k, 1)[0]); }
 
 $page_title    = store_name() . ' | Handpicked sarees online';
 $page_desc     = 'Shop handpicked premium sarees online — pure silk, Banarasi, Kanjeevaram, wedding, party and everyday sarees. Free shipping above ' . money($freeShipAbove) . ', secure online payment and easy returns across India.';
@@ -85,33 +90,16 @@ $page_jsonld = [
 $page_jsonld['@graph'][0] = array_filter($page_jsonld['@graph'][0], fn($v) => $v !== null && $v !== []);
 $page_css      = [asset('css/home.css')];
 $body_class    = 'page-home';
-$page_js       = [asset('js/home.js')];
+$page_js       = [asset('js/pleats.js'), asset('js/cloth.js'), asset('js/home.js')];
 $active_nav    = 'home';
 $header_search = true;
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<!-- Announcement strip -->
-<div class="announce">
-    <div class="announce-track">
-        <?php /* Two identical halves; the track slides exactly one half, so the loop is seamless.
-                 Each half repeats the lines enough times to be wider than even a very wide screen
-                 (desktop hides the shipping/COD lines: the bar above the header already says them),
-                 so the strip is never left empty. assets/js/home.js sets the speed from the real width. */
-        for ($half = 0; $half < 2; $half++): ?>
-            <div class="announce-group"<?= $half ? ' aria-hidden="true"' : '' ?>>
-                <?php for ($i = 0; $i < 8; $i++): ?>
-                    <span class="mobile-only">Free shipping above <?= money($freeShipAbove) ?></span>
-                    <?php if (cod_enabled()): ?><span class="mobile-only">Cash on Delivery available</span><?php endif; ?>
-                    <span><?= (int)return_window_days() ?>-day returns</span>
-                    <span>Every saree checked by hand</span>
-                <?php endfor; ?>
-            </div>
-        <?php endfor; ?>
-    </div>
-</div>
+<!-- Announcement line (phones; on desktop the bar above the header says it) -->
+<p class="announce mobile-only">Free shipping above <?= money($freeShipAbove) ?> · <?= (int)return_window_days() ?>-day returns</p>
 
-<!-- Hero: banner slides (Admin → Banners), or the built-in headline beside drifting columns of sarees -->
+<!-- Hero: banner slides (Admin → Banners), or the built-in one: a length of saree flows across the page and a ring of sarees turns in front of it -->
 <section class="hero2<?= $heroBuiltIn ? ' hero2--built' : '' ?>" aria-label="Featured" data-hero>
     <div class="hero-track">
         <?php foreach ($heroBanners as $i => $b):
@@ -119,40 +107,58 @@ require_once __DIR__ . '/../includes/header.php';
             $himg = $hasImg ? image_url($b['image_url'], store_name() . ' Saree', $i + 1) : '';
             $hlink = link_href($b['redirect_url'] ?? '');
         ?>
-        <div class="hero-slide<?= $i === 0 ? ' active' : '' ?><?= $hasImg ? '' : ' hero-slide--art' ?>">
-            <?php if ($hasImg): ?>
-                <div class="hero-bg" style="background-image:url('<?= e($himg) ?>')"></div>
-            <?php elseif (count($heroPhotos) >= 3):
-                // three columns, each holding its photos twice so the drift loops without a jump
-                $cols = [[], [], []];
-                foreach ($heroPhotos as $k => $ph) { $cols[$k % 3][] = $ph; } ?>
-                <div class="hero-loom" aria-hidden="true">
-                    <?php foreach ($cols as $col): ?>
-                        <div class="hl-col"><div class="hl-run">
-                            <?php foreach (array_merge($col, $col) as [$src]): ?><img src="<?= e($src) ?>" alt=""><?php endforeach; ?>
-                        </div></div>
-                    <?php endforeach; ?>
-                </div>
-            <?php else: ?>
-                <div class="hero-loom hero-loom--art" aria-hidden="true"><?= lx_mandala('hero-buta') ?></div>
-            <?php endif; ?>
+        <?php if ($hasImg): ?>
+        <div class="hero-slide<?= $i === 0 ? ' active' : '' ?>">
+            <div class="hero-bg" style="background-image:url('<?= e($himg) ?>')"></div>
             <div class="hero-inner">
                 <div class="hero-copy">
-                    <h1 class="hero-h1" data-split><?= e($b['title'] ?? 'Six yards, chosen well.') ?></h1>
+                    <h1 class="hero-h1"><?= e($b['title'] ?? 'Six yards, chosen well.') ?></h1>
                     <p class="hero-sub"><?= e($b['subtitle'] ?? 'Silks, Banarasis and everyday cottons, picked one at a time.') ?></p>
                     <div class="hero-ctas">
-                        <a href="<?= e($hlink) ?>" class="btn btn-rani btn-lux">Shop sarees</a>
-                        <a href="<?= url('products/?category=wedding-sarees') ?>" class="hero-link">Shopping for a wedding?</a>
+                        <a href="<?= e($hlink) ?>" class="btn btn-primary btn-lux">Shop sarees</a>
+                        <a href="<?= url('products/?category=wedding-sarees') ?>" class="link-more">Shopping for a wedding?</a>
                     </div>
                 </div>
             </div>
         </div>
+        <?php else: $show = $heroBuiltIn ? array_slice($heroPhotos, 0, 6) : []; $hasRing = count($show) >= 3; ?>
+        <div class="hero-slide hero-slide--art<?= $hasRing ? ' has-ring' : '' ?><?= $i === 0 ? ' active' : '' ?>">
+            <?php if ($heroBuiltIn): /* the flowing saree; it takes the colour of the one in front (cloth.js) */ ?><canvas class="cloth" data-cloth="<?= e($hasRing ? $show[0][4] : '#4A1E40') ?>" aria-hidden="true"></canvas><?php endif; ?>
+            <div class="hero-inner container">
+                <div class="hero-copy">
+                    <h1 class="hero-h1"><?= e($b['title'] ?? 'Six yards, chosen well.') ?></h1>
+                    <p class="hero-sub"><?= e($b['subtitle'] ?? 'Silks, Banarasis and everyday cottons, picked one at a time.') ?></p>
+                    <div class="hero-ctas">
+                        <a href="<?= e($hlink) ?>" class="btn btn-primary btn-lux">Shop sarees</a>
+                        <a href="<?= url('products/?category=wedding-sarees') ?>" class="link-more">Shopping for a wedding?</a>
+                    </div>
+                </div>
+                <?php if ($hasRing): ?>
+                <div class="ring" data-ring role="group" aria-label="Sarees to look at">
+                    <?php foreach ($show as $k => [$src, $hpId, $hpName, $hpPrice, $hpTone]): ?>
+                        <a class="ring-card<?= $k ? '' : ' on' ?>" data-tone="<?= e($hpTone) ?>" href="<?= url('products/product-details.php?id=' . $hpId) ?>" aria-label="<?= e($hpName) ?>, <?= money($hpPrice) ?>" draggable="false"<?= $k ? ' tabindex="-1"' : '' ?>><span class="ring-photo"><img src="<?= e($src) ?>" alt="" draggable="false"<?= $k ? '' : ' fetchpriority="high"' ?>></span></a>
+                    <?php endforeach; ?>
+                </div>
+                <div class="ring-foot">
+                    <button type="button" class="ring-go" data-ring-go="-1" aria-label="Previous saree"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg></button>
+                    <div class="ring-names">
+                        <?php foreach ($show as $k => [$src, $hpId, $hpName, $hpPrice, $hpTone]): ?>
+                            <a class="ring-name<?= $k ? '' : ' on' ?>" href="<?= url('products/product-details.php?id=' . $hpId) ?>"<?= $k ? ' tabindex="-1"' : '' ?>><span><?= e($hpName) ?></span><b><?= money($hpPrice) ?></b></a>
+                        <?php endforeach; ?>
+                        <i class="ring-clock" aria-hidden="true"></i>
+                    </div>
+                    <button type="button" class="ring-go" data-ring-go="1" aria-label="Next saree"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></button>
+                </div>
+                <?php endif; ?>
+            </div>
+        </div>
+        <?php endif; ?>
         <?php endforeach; ?>
     </div>
     <?php if (count($heroBanners) > 1): ?>
         <div class="hero-dots" role="tablist">
             <?php foreach ($heroBanners as $i => $b): ?>
-                <button type="button" class="<?= $i === 0 ? 'active' : '' ?>" data-hero-dot="<?= $i ?>" aria-label="Slide <?= $i + 1 ?>"><i></i></button>
+                <button type="button" class="<?= $i === 0 ? 'active' : '' ?>" data-hero-dot="<?= $i ?>" aria-label="Slide <?= $i + 1 ?>"></button>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>
@@ -183,15 +189,38 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </section>
 
-<!-- Just Unfolded: newest saree large, the next six beside it -->
-<section class="section unfolded">
+<?php if ($cats): ?>
+<!-- Find your kind of saree: one upright photo per category, in one row -->
+<section class="section cat-section">
     <div class="container">
         <div class="section-head-row">
-            <h2 data-split-reveal>Just Unfolded</h2>
-            <a class="link-more" href="<?= url('products/?sort=latest') ?>">See everything new</a>
+            <h2>Find your kind of saree</h2>
+            <a class="link-more" href="<?= url('products/') ?>">All sarees</a>
+        </div>
+        <div class="kinds" style="--n:<?= min(8, max(6, count($cats))) ?>">
+            <?php foreach ($cats as $c):
+                $cimg  = trim((string)($c['image_url'] ?? ''));
+                $count = (int)$c['product_count']; ?>
+                <a class="kind reveal" href="<?= url('products/?category=' . rawurlencode($c['slug'])) ?>">
+                    <span class="kind-photo"><?php if ($cimg !== ''): ?><img src="<?= e(image_url($cimg, $c['name'], (int)$c['id'])) ?>" alt="" loading="lazy"><?php else: ?><?= lx_mandala('kind-fan') ?><?php endif; ?></span><?= lx_arch_line('kind-line') ?>
+                    <span class="kind-name"><?= e($c['name']) ?></span>
+                    <span class="kind-meta"><?= $count > 0 ? $count . ' saree' . ($count === 1 ? '' : 's') : 'Take a look' ?></span>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
+
+<!-- Just Unfolded: the newest sarees in one row -->
+<section class="section unfolded" data-rail-box>
+    <div class="container">
+        <div class="section-head-row">
+            <h2>Just Unfolded</h2>
+            <span class="head-side"><a class="link-more" href="<?= url('products/?sort=latest') ?>">See everything new</a><?php include __DIR__ . '/../includes/rail-nav.php'; ?></span>
         </div>
         <?php if ($arrivals): ?>
-            <div class="unfold-grid<?= count($arrivals) < 4 ? ' is-few' : '' ?>">
+            <div class="new-rail" data-rail>
                 <?php foreach ($arrivals as $p) { include __DIR__ . '/../includes/product-card.php'; } ?>
             </div>
         <?php else: ?>
@@ -200,84 +229,58 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </section>
 
-<?php if ($cats): ?>
-<!-- Find your kind of saree: categories standing side by side like folded sarees on a shelf -->
-<section class="section cat-section">
-    <div class="container">
-        <div class="section-head-row">
-            <h2 data-split-reveal>Find your kind of saree</h2>
-            <a class="link-more" href="<?= url('products/') ?>">All sarees</a>
-        </div>
-        <div class="shelf">
-            <?php $tones = ['maroon', 'gold', 'plum', 'rose', 'sage', 'ivory'];
-            foreach ($cats as $k => $c):
-                $cimg  = trim((string)($c['image_url'] ?? ''));
-                $count = (int)$c['product_count']; ?>
-                <a class="fold fold--<?= $tones[$k % count($tones)] ?><?= $cimg !== '' ? ' has-photo' : '' ?>" href="<?= url('products/?category=' . rawurlencode($c['slug'])) ?>" data-curtain="4">
-                    <?php if ($cimg !== ''): ?>
-                        <span class="fold-photo"><img src="<?= e(image_url($cimg, $c['name'], (int)$c['id'])) ?>" alt="" loading="lazy"></span>
-                    <?php else: ?>
-                        <span class="fold-photo"><?= lx_mandala('fold-buta') ?></span>
-                    <?php endif; ?>
-                    <span class="fold-label">
-                        <span class="fold-name"><?= e($c['name']) ?></span>
-                        <span class="fold-meta"><?= $count > 0 ? $count . ' saree' . ($count === 1 ? '' : 's') : 'Take a look' ?></span>
-                    </span>
-                </a>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
-
-<!-- Where are you wearing it? Big rows; the photo beside them follows the row you point at -->
+<!-- Where are you wearing it? The photo beside the list changes with the row you point at (and by itself) -->
 <section class="section occ-section">
     <div class="container">
         <div class="wear" data-wear>
             <div class="wear-list">
-                <h2 class="wear-title" data-split-reveal>Where are you wearing it?</h2>
+                <h2 class="wear-title">Where are you wearing it?</h2>
                 <?php foreach ($occasions as $k => [$title, $caption, $slug, $tone]):
                     $cimg = trim((string)($catBySlug[$slug]['image_url'] ?? ''));
                     $wSrc = $cimg !== '' ? image_url($cimg, $title, $k + 20) : ($heroPhotos ? $heroPhotos[$k % count($heroPhotos)][0] : ''); ?>
                     <a class="wear-row<?= $k === 0 ? ' on' : '' ?>" href="<?= url('products/?category=' . rawurlencode($slug)) ?>" data-wear-row="<?= $k ?>">
                         <?php if ($wSrc !== ''): ?><img class="wear-thumb" src="<?= e($wSrc) ?>" alt="" loading="lazy"><?php endif; ?>
                         <span class="wear-txt"><span class="wear-name"><?= e($title) ?></span><span class="wear-cap"><?= e($caption) ?></span></span>
-                        <span class="wear-go"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        <span class="wear-go"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
                     </a>
                 <?php endforeach; ?>
             </div>
-            <div class="wear-stage" aria-hidden="true">
+            <div class="wear-stages" aria-hidden="true">
+            <?php $occN = count($occasions); foreach ([0, 1] as $off): if ($off && $occN < 2) { break; } /* the photo, and beside it a smaller one of the occasion that comes next */ ?>
+            <div class="wear-stage<?= $off ? ' wear-stage--next' : '' ?>" data-wear-stage="<?= $off ?>">
                 <?php foreach ($occasions as $k => [$title, $caption, $slug, $tone]):
                     $cimg = trim((string)($catBySlug[$slug]['image_url'] ?? ''));
                     $wSrc = $cimg !== '' ? image_url($cimg, $title, $k + 20) : ($heroPhotos ? $heroPhotos[$k % count($heroPhotos)][0] : ''); ?>
-                    <div class="wear-photo fold--<?= e($tone) ?><?= $k === 0 ? ' on' : '' ?>">
-                        <?php if ($wSrc !== ''): ?><img src="<?= e($wSrc) ?>" alt="" loading="lazy"><?php else: ?><?= lx_mandala('fold-buta') ?><?php endif; ?>
+                    <div class="wear-photo<?= $k === $off ? ' on' : '' ?>">
+                        <?php if ($wSrc !== ''): ?><img src="<?= e($wSrc) ?>" alt="" loading="lazy"><?php else: ?><?= lx_mandala('kind-fan') ?><?php endif; ?>
                     </div>
                 <?php endforeach; ?>
+            </div>
+            <?php endforeach; ?>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Weave names with a saree between each -->
-<div class="lx-marquee" aria-hidden="true">
-    <div class="lx-marquee-track">
-        <?php $weaves = ['Banarasi', 'Kanjeevaram', 'Chanderi', 'Paithani', 'Organza', 'Pure silk'];
-        for ($i = 0; $i < 2; $i++): foreach ($weaves as $k => $w): ?>
-            <span><?= $w ?></span><?php if ($heroPhotos): ?><img src="<?= e($heroPhotos[($k * 2 + 1) % count($heroPhotos)][0]) ?>" alt="" loading="lazy"><?php else: ?><?= lx_lotus('mq-buta') ?><?php endif; ?>
-        <?php endforeach; endfor; ?>
+<?php if ($cats): $weaves = array_values(array_filter(array_map(fn($c) => trim($c['name']), $cats))); ?>
+<!-- A slim line of saree kinds that drifts past (decoration only) -->
+<div class="ticker" aria-hidden="true">
+    <div class="ticker-run">
+        <?php for ($r = 0; $r < 2; $r++): ?><div><?php for ($q = 0; $q < max(1, (int)ceil(10 / max(1, count($weaves)))); $q++): foreach ($weaves as $w): ?><span><?= e($w) ?></span><?php endforeach; endfor; ?></div><?php endfor; ?>
     </div>
 </div>
+<?php endif; ?>
 
 <!-- House Favourites (Admin → Homepage sections) -->
-<section class="section favourites">
+<?php $favN = count($best); $favThree = $favN === 3; // 3 sarees: heading at the side; otherwise one row of 4, 5 or 6, or two rows of 4 ?>
+<section class="section favourites<?= $favThree ? ' favourites--side' : '' ?>">
     <div class="container">
         <div class="section-head-row">
-            <h2 data-split-reveal>House Favourites</h2>
+            <div><h2>House Favourites</h2><p class="section-lede">The sarees we keep coming back to ourselves.</p></div>
             <a class="link-more" href="<?= url('products/?sort=best') ?>">See all favourites</a>
         </div>
         <?php if ($best): ?>
-            <div class="product-grid product-grid--step<?= count($best) % 4 && count($best) % 3 === 0 ? ' product-grid--three' : '' ?>">
+            <div class="product-grid<?= $favThree ? ' product-grid--three' : ($favN === 6 ? ' product-grid--six' : ($favN === 5 ? '' : ' product-grid--four')) ?>">
                 <?php foreach ($best as $p) { include __DIR__ . '/../includes/product-card.php'; } ?>
             </div>
         <?php else: ?>
@@ -286,34 +289,38 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </section>
 
-<!-- The Wedding Trunk: three photos that fan out of a pile -->
-<section class="trunk" aria-labelledby="trunkTitle">
-    <div class="container trunk-inner">
-        <div class="trunk-copy">
-            <h2 id="trunkTitle" class="trunk-title" data-split-reveal>Packed for the big day</h2>
-            <p>The wedding trunk holds our heaviest zari: Banarasi brocades and Kanjeevaram silks for the bride, her mother and everyone in the family photo.</p>
-            <p>Not sure which one? Send us the date and the blouse colour and we will help you choose<?= cod_enabled() ? '. Cash on Delivery across India' : '' ?>.</p>
-            <div class="trunk-ctas">
-                <a class="btn btn-trunk btn-lux" href="<?= url('products/?category=wedding-sarees') ?>">Open the wedding trunk</a>
-                <a class="hero-link" href="<?= url('products/?category=banarasi-sarees') ?>">Only Banarasi</a>
+<!-- The Wedding Trunk -->
+<section class="section trunk-section" aria-labelledby="trunkTitle">
+    <canvas class="silk" data-silk="jamun" aria-hidden="true"></canvas>
+    <div class="container">
+        <div class="trunk">
+            <div class="trunk-copy">
+                <h2 id="trunkTitle">Packed for the big day</h2>
+                <p>The wedding trunk holds our heaviest zari: Banarasi brocades and Kanjeevaram silks for the bride, her mother and everyone in the family photo.</p>
+                <p>Not sure which one? Send us the date and the blouse colour and we will help you choose<?= cod_enabled() ? '. Cash on Delivery across India' : '' ?>.</p>
+                <div class="trunk-ctas">
+                    <a class="btn btn-trunk" href="<?= url('products/?category=wedding-sarees') ?>">Open the wedding trunk</a>
+                    <a class="link-more" href="<?= url('products/?category=banarasi-sarees') ?>">Only Banarasi</a>
+                </div>
             </div>
-        </div>
-        <div class="trunk-art" data-inview>
-            <?php if ($bridal): ?>
-                <?php foreach ($bridal as $i => $bp): ?>
-                    <a class="trunk-card tc-<?= $i + 1 ?>" href="<?= url('products/product-details.php?id=' . (int)$bp['id']) ?>">
-                        <img src="<?= e(image_url($bp['primary_image'] ?? '', $bp['name'], (int)$bp['id'])) ?>" alt="<?= e($bp['name']) ?>" loading="lazy">
-                        <span class="tc-cap"><span><?= e($bp['name']) ?></span><b><?= money($bp['selling_price']) ?></b></span>
-                    </a>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <?= lx_mandala('trunk-buta') ?>
-            <?php endif; ?>
+            <div class="trunk-art">
+                <?php if ($bridal): ?>
+                    <?php foreach ($bridal as $bp): ?>
+                        <a class="trunk-card" href="<?= url('products/product-details.php?id=' . (int)$bp['id']) ?>">
+                            <span class="tc-photo"><img src="<?= e(image_url($bp['primary_image'] ?? '', $bp['name'], (int)$bp['id'])) ?>" alt="" loading="lazy"></span>
+                            <span class="tc-name"><?= e($bp['name']) ?></span>
+                            <b><?= money($bp['selling_price']) ?></b>
+                        </a>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <?= lx_mandala('trunk-fan') ?>
+                <?php endif; ?>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- Offer ticket -->
+<!-- Offer -->
 <section class="section offer-section">
     <div class="container">
         <?php
@@ -359,7 +366,7 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="section shop-videos" id="shopVideos" aria-labelledby="shopVideosTitle">
     <div class="container">
         <div class="section-head">
-            <h2 id="shopVideosTitle" data-split-reveal>Watch it move</h2>
+            <h2 id="shopVideosTitle">Watch it move</h2>
             <p class="section-lede">How the fall swings, how the zari catches light. Tap a video to pause it.</p>
         </div>
         <div class="sv-row" data-sv-row>
@@ -399,10 +406,10 @@ require_once __DIR__ . '/../includes/header.php';
 </section>
 <?php endif; ?>
 
-<!-- How it reaches you: four steps on one running thread -->
-<section class="section steps" data-inview>
+<!-- How it reaches you: four steps, in order -->
+<section class="section steps">
     <div class="container">
-        <div class="section-head"><h2 data-split-reveal>How it reaches you</h2></div>
+        <div class="section-head"><h2>How it reaches you</h2></div>
         <ol class="step-row">
             <li><b>We choose it</b><span>One saree at a time, for its weave, its fall and its finish.</span></li>
             <li><b>We check it</b><span>Looked over by hand, end to end, before it is packed.</span></li>
@@ -417,7 +424,7 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="section patrons">
     <div class="container">
         <div class="section-head-row">
-            <h2 data-split-reveal>What they wore, what they said</h2>
+            <h2>What they wore, what they said</h2>
             <?php if (count($patrons) > 1): ?>
             <div class="say-nav">
                 <button type="button" class="rail-btn" data-say="-1" aria-label="Previous review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>

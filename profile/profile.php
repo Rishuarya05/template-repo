@@ -20,7 +20,7 @@ $addrCount = count($addresses);
 $page_title = 'My Profile — ' . store_name();
 $page_css   = [url('profile/profile.css')];
 $active_nav    = 'account';
-$header_variant = 'maroon';
+$header_variant = 'default';
 require_once __DIR__ . '/../includes/header.php';
 ?>
 <section class="section acct-page">
@@ -42,7 +42,6 @@ require_once __DIR__ . '/../includes/header.php';
             </form>
         <?php endif; ?>
         <div class="acct-hero">
-            <?= lx_mandala("lx-acct-mandala") ?>
             <div class="acct-avatar"><?= e($initial) ?></div>
             <div class="acct-id">
                 <h1><?= e($user['full_name'] ?: store_name() . ' Customer') ?></h1>

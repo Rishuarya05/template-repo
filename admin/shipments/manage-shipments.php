@@ -62,7 +62,7 @@ $badgeFor = fn($s) => ['delivered'=>'ok','in_transit'=>'info','out_for_delivery'
 </div>
 
 <?php if ($pending): ?>
-<div class="panel" style="border-color:var(--gold-soft);background:#F6F9F8;">
+<div class="panel" style="border-color:var(--gold-soft);background:#FAF6F9;">
     <div class="panel-head"><h3>Ready to ship <span class="ph-count">(<?= count($pending) ?>)</span></h3></div>
     <div class="table-wrap"><table class="data">
         <thead><tr><th>Order ID</th><th>Customer</th><th>Action</th></tr></thead>

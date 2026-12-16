@@ -1,5 +1,5 @@
 <?php
-/** Admin: Banners (homepage hero slides + the offer ticket). */
+/** Admin: Banners (homepage hero slides + the offer card). */
 require_once __DIR__ . '/../../config/config.php';
 require_once ROOT_PATH . '/includes/auth.php';
 require_admin();
@@ -7,7 +7,7 @@ require_admin();
 // Only positions the storefront actually renders.
 $positions = [
     'home_top'    => ['Homepage hero slider', 'Full-width slides at the top of the homepage (up to 5). Wide photos, 1920×900 or larger.'],
-    'home_middle' => ['Homepage offer ticket',  'The offer strip in the middle of the homepage. The first live one is shown, with your newest live promo code.'],
+    'home_middle' => ['Homepage offer card',  'The offer strip in the middle of the homepage. The first live one is shown, with your newest live promo code.'],
 ];
 
 function save_banner_photo(array $f): array {
@@ -95,7 +95,7 @@ $banners = db()->query("SELECT * FROM banners ORDER BY FIELD(position,'home_top'
 $fv = fn($k, $d = '') => $_SERVER['REQUEST_METHOD'] === 'POST' ? (string)($_POST[$k] ?? $d) : (string)($editing[$k] ?? $d);
 $dt = fn($k) => ($x = $fv($k)) !== '' ? date('Y-m-d\TH:i', strtotime($x)) : '';
 // Photo framer (admin.js): the frame takes the shape of the spot chosen under "Where".
-// Hero slides fill the screen width (shown from the right edge on phones); the offer ticket photo fills its right side.
+// Hero slides are as wide as the page (shown from the right edge on phones); the offer strip shows its photo on the left.
 $cropCfg = [
     'by' => 'position',
     'home_top' => [
@@ -107,23 +107,22 @@ $cropCfg = [
         ],
     ],
     'home_middle' => [
-        'ratio' => 1.6, 'max' => 1200, 'title' => 'Frame the offer ticket photo',
-        'guide' => ['ratio' => 1.1, 'align' => 'center', 'label' => 'Computers show this part'],
+        'ratio' => 1.6, 'max' => 1200, 'title' => 'Frame the offer card photo',
         'previews' => [
-            ['kind' => 'offer', 'label' => 'On a computer', 'ratio' => 1.1, 'width' => 170],
-            ['kind' => 'offer', 'label' => 'On a phone', 'ratio' => 1.7, 'width' => 200, 'phone' => true],
+            ['kind' => 'offer', 'label' => 'On a computer', 'ratio' => 1.6, 'width' => 170],
+            ['kind' => 'offer', 'label' => 'On a phone', 'ratio' => 1.6, 'width' => 200, 'phone' => true],
         ],
     ],
 ];
 
 $admin_title      = 'Banners';
 $admin_active     = 'banners';
-$admin_subtitle   = 'Hero slides and the offer ticket on your homepage. No live hero banner? The store shows its built-in design.';
+$admin_subtitle   = 'Hero slides and the offer card on your homepage. With no live hero banner the homepage opens with a ring of your sarees in front of a flowing saree.';
 $admin_breadcrumb = [['Dashboard', url('admin/dashboard.php')], ['Banners', null]];
 $admin_actions    = '<a class="btn btn-outline" target="_blank" rel="noopener" href="' . url('') . '">' . aico('external', 16) . ' View homepage</a>';
 $admin_help = [
     ['image', '<b>Hero slider</b> banners appear at the top of the homepage (up to 5). After choosing a photo, <b>drag and zoom it</b> to frame it. You see how it looks on a computer and a phone.'],
-    ['gift', 'The <b>offer ticket</b> shows your newest live promo code automatically.'],
+    ['gift', 'The <b>offer card</b> shows your newest live promo code automatically.'],
     ['calendar', 'Use <b>Show from / Until</b> to schedule a banner for a sale.'],
 ];
 require_once ROOT_PATH . '/includes/admin-header.php';
@@ -135,7 +134,7 @@ require_once ROOT_PATH . '/includes/admin-header.php';
             <div class="panel">
                 <div class="panel-head"><h3><?= aico($pk === 'home_top' ? 'image' : 'gift') ?> <?= e($plabel) ?></h3><span class="ph-count"><?= count($group) ?></span></div>
                 <p class="muted-text"><?= e($phint) ?></p>
-                <?php if (!$group): ?><p class="empty-line">None yet — the homepage uses its built-in design here.</p><?php endif; ?>
+                <?php if (!$group): ?><p class="empty-line"><?= $pk === 'home_top' ? 'None yet. The homepage opens with a ring of your sarees in front of a flowing saree; a live hero banner takes its place.' : 'None yet. The homepage uses its built-in design here.' ?></p><?php endif; ?>
                 <div class="banner-list">
                     <?php foreach ($group as $b): [$stL, $stC] = banner_state($b); $hasImg = $b['image_url'] && !str_contains($b['image_url'], 'placeholder.php'); ?>
                         <article class="banner-card<?= $editing && (int)$editing['id'] === (int)$b['id'] ? ' is-editing' : '' ?>">
@@ -167,7 +166,7 @@ require_once ROOT_PATH . '/includes/admin-header.php';
                 <?php if ($editing): ?><a class="btn btn-ghost btn-sm" href="<?= url('admin/banners/manage-banners.php') ?>">Cancel</a><?php endif; ?></div>
             <div class="form-field"><label>Where</label>
                 <select name="position"><?php foreach ($positions as $k => [$l]): ?><option value="<?= $k ?>" <?= $fv('position', 'home_top') === $k ? 'selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?></select></div>
-            <div class="form-field" style="margin-top:12px;"><label>Headline <span class="req">*</span></label><input name="title" required maxlength="150" value="<?= e($fv('title')) ?>" placeholder="Wear the good one today"><small class="hint">On the offer ticket this is the small line above the big text.</small></div>
+            <div class="form-field" style="margin-top:12px;"><label>Headline <span class="req">*</span></label><input name="title" required maxlength="150" value="<?= e($fv('title')) ?>" placeholder="Wear the good one today"><small class="hint">On the offer card this is the small line above the big text.</small></div>
             <div class="form-field" style="margin-top:12px;"><label>Sub-text</label><input name="subtitle" maxlength="255" value="<?= e($fv('subtitle')) ?>" placeholder="Handpicked silks for the season"></div>
             <div class="form-field" style="margin-top:12px;"><label>Button link</label><input name="redirect_url" maxlength="500" value="<?= e($fv('redirect_url')) ?>" placeholder="products/?category=wedding-sarees"><small class="hint">A page on your site or a full https:// link. Empty = all sarees.</small></div>
             <div class="form-grid" style="margin-top:12px;">

@@ -1,49 +1,53 @@
 /* =====================================================
    Global Design System
-   Palette: bottle green body, rani-pink border, a little zari yellow
-   Type: Rozha One (display) + Anek Latin (body)
+   Palette: deep plum (jamun) and champagne gold on clean white
+   Type: Gilda Display for headings, Figtree for everything else, both at compact sizes
+   Shape: small corners, hairlines, tidy spacing
+   The variable names are older than the palette: change the look here, in one place.
    ===================================================== */
 
 :root {
     /* Surfaces */
-    --cream: #F3F7F4;
-    --cream-2: #E6EEE9;
-    --beige: #D3E0D9;
+    --cream: #FFFFFF;          /* page */
+    --cream-2: #F8F6F6;        /* quiet panels, photo background */
+    --beige: #E6DCE1;
     --white: #FFFFFF;
-    --soft-pink: #FBE8F0;
-    --blush: #F4CBDC;
+    --soft-pink: #F8F3F4;      /* selected / hover tint */
+    --blush: #F0E6E9;          /* stronger tint */
+    --champagne: #F8F1E5;      /* warm tint: offers, gold notes */
 
-    /* Brand: a bottle-green body with a rani-pink border, the way a Kanjeevaram is woven */
-    --maroon: #0E3B2E;         /* primary (bottle green) */
-    --maroon-dark: #082A20;
-    --rose-gold: #C8195F;      /* accent (rani pink) */
-    --rose-gold-soft: #E0558C;
-    --gold: #D9A441;           /* zari, used sparingly */
-    --gold-soft: #EBC877;
+    /* Brand */
+    --maroon: #4A1E40;         /* plum: buttons, links, headings, dark blocks */
+    --maroon-dark: #2F1129;    /* footer, pressed buttons */
+    --rose-gold: #9C2C4B;      /* madder rose: sale prices, hearts, counts */
+    --rose-gold-soft: #D9B678;
+    --gold: #B58A4B;           /* champagne gold: stars, fine lines, marks (never small text on white) */
+    --gold-soft: #E6CFA4;
+    --gold-ink: #7A5622;       /* gold that can be read as text */
 
     /* Ink */
-    --ink: #14231D;
-    --muted: #55675F;
-    --line: #D5E0DA;
+    --ink: #2B1F28;
+    --muted: #71666E;
+    --line: #E9E2E6;
 
     /* Effects */
-    --radius-sm: 3px;
-    --radius: 4px;
-    --radius-lg: 4px;
+    --radius-sm: 4px;
+    --radius: 6px;
+    --radius-lg: 8px;
     --shadow-sm: none;
-    --shadow-md: 0 14px 30px -18px rgba(8, 42, 32, .35);
-    --shadow-lg: 0 30px 60px -28px rgba(8, 42, 32, .45);
-    --ring: 0 0 0 2px var(--cream), 0 0 0 4px var(--rose-gold);
+    --shadow-md: 0 8px 24px -14px rgba(47, 17, 41, .3);
+    --shadow-lg: 0 20px 48px -24px rgba(47, 17, 41, .4);
+    --ring: 0 0 0 2px #fff, 0 0 0 3.5px var(--maroon);
 
-    --header-h: 60px;
-    --bottomnav-h: 62px;
+    --header-h: 56px;
+    --bottomnav-h: 56px;
+    /* two shapes of the house: a palace doorway (mask for photos) and a strip of woven gold border (tile 24 × 12, points up) */
+    --arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 410' preserveAspectRatio='none'%3E%3Cpath d='M0 410V150A46 46 0 0 1 22 92A47 47 0 0 1 66 46A46 46 0 0 1 118 22C132 19 144 12 150 0C156 12 168 19 182 22A46 46 0 0 1 234 46A47 47 0 0 1 278 92A46 46 0 0 1 300 150V410Z'/%3E%3C/svg%3E");
+    --zari: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cg fill='%23C9A25F'%3E%3Cpath d='M0 5 3 .5 6 5ZM6 5 9 .5 12 5ZM12 5l3-4.5L18 5ZM18 5l3-4.5L24 5Z'/%3E%3Cpath d='M0 5.5h24v.7H0ZM0 11.3h24v.7H0Z'/%3E%3Cpath d='m6 6.9 2.6 1.9L6 10.7 3.4 8.8ZM18 6.9l2.6 1.9-2.6 1.9-2.6-1.9Z'/%3E%3C/g%3E%3C/svg%3E");
 
-    --font-display: 'Rozha One', 'Times New Roman', serif;
-    --font-body: 'Anek Latin', 'Segoe UI', system-ui, sans-serif;
-
-    /* The temple border: a row of woven triangles, used as the edge of panels */
-    --temple-up:   conic-gradient(from 152deg at 50% 0, var(--temple-c, var(--rose-gold)) 56deg, transparent 0) 0 0 / 14px 13px repeat-x;
-    --temple-down: conic-gradient(from -28deg at 50% 100%, var(--temple-c, var(--rose-gold)) 56deg, transparent 0) 0 0 / 14px 13px repeat-x;
+    --font-display: 'Gilda Display', Georgia, 'Times New Roman', serif;
+    --dw: 400; --ds: 100%;     /* headings: one weight, normal width */
+    --font-body: 'Figtree', 'Segoe UI', system-ui, sans-serif;
 }
 
 /* ---------- Reset ---------- */
@@ -56,9 +60,9 @@ body {
     font-family: var(--font-body);
     color: var(--ink);
     background: var(--cream);
-    line-height: 1.6;
+    line-height: 1.55;
     font-weight: 400;
-    font-size: 15px;
+    font-size: 14px;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     font-synthesis: none;
@@ -68,28 +72,28 @@ body {
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-input, select, textarea { font-family: inherit; font-size: 15px; color: var(--ink); }
+input, select, textarea { font-family: inherit; font-size: 14px; color: var(--ink); }
 ul { list-style: none; }
 
-:focus-visible { outline: none; box-shadow: var(--ring); border-radius: 3px; }
+:focus-visible { outline: none; box-shadow: var(--ring); border-radius: 4px; }
 
 /* ---------- Layout ---------- */
-.container { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 18px; }
-.section { padding-block: 38px; }
-.section-tight { padding-block: 24px; }
+.container { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 16px; }
+.section { padding-block: 32px; }
+.section-tight { padding-block: 20px; }
 
 /* ---------- Typography ---------- */
-h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; color: var(--maroon); line-height: 1.15; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--dw); font-stretch: var(--ds);  color: var(--ink); line-height: 1.25; letter-spacing: 0; }
 
 .eyebrow {
     font-family: var(--font-body);
     font-size: 11px;
     font-weight: 600;
-    color: var(--rose-gold);
+    color: var(--maroon);
 }
 
 .section-head { text-align: center; margin-bottom: 22px; }
-.section-head h2 { font-size: clamp(1.7rem, 6vw, 2.4rem); margin-top: 6px; }
+.section-head h2 { font-size: 20px; }
 .section-head .sub { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
 
 /* Signature zari divider */
@@ -113,7 +117,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; color: var(
     background: var(--gold);
     transform: rotate(45deg);
     display: block;
-    box-shadow: 0 0 0 3px rgba(199,161,86,0.18);
+    box-shadow: 0 0 0 3px rgba(181, 138, 75,0.18);
 }
 
 /* ---------- Buttons ---------- */
@@ -122,11 +126,11 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; color: var(
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 12px 22px;
-    border-radius: 2px;
-    font-weight: 500;
-    font-size: 14px;
-    letter-spacing: 0.02em;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 13.5px;
+    line-height: 1.4;
     transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
     white-space: nowrap;
 }
@@ -142,17 +146,17 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; color: var(
 }
 .btn-gold:hover { box-shadow: var(--shadow-md); }
 
-.btn-outline { background: transparent; color: var(--maroon); border: 1.5px solid var(--rose-gold); }
+.btn-outline { background: transparent; color: var(--maroon); border: 1.5px solid var(--maroon); }
 .btn-outline:hover { background: var(--soft-pink); }
 
 .btn-block { width: 100%; }
-.btn-sm { padding: 9px 16px; font-size: 13px; }
+.btn-sm { padding: 7px 13px; font-size: 12.5px; }
 .btn:disabled, .btn.is-disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
 
 /* ---------- Header (sticky top) ---------- */
 .site-header {
     position: sticky; top: 0; z-index: 60;
-    background: rgba(242, 247, 245, 0.94);
+    background: rgba(248, 241, 246, 0.94);
     backdrop-filter: saturate(140%) blur(10px);
     border-bottom: 1px solid var(--line);
 }
@@ -163,20 +167,20 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; color: var(
 
 /* legacy inline brand (kept for footer) */
 .brand { display: flex; align-items: baseline; gap: 0; line-height: 1; }
-.brand .mark { font-family: var(--font-display); font-weight: 400; font-size: 26px; color: var(--maroon); letter-spacing: .5px; }
-.brand .mark .accent { color: var(--rose-gold); }
+.brand .mark { font-family: var(--font-display); font-weight: var(--dw); font-stretch: var(--ds);  font-size: 26px; color: var(--maroon); letter-spacing: .5px; }
+.brand .mark .accent { color: var(--maroon); }
 .brand .tag { display: block; font-size: 9px; color: var(--gold); margin-top: 3px; }
 
 /* centered brand with lotus + tagline */
 .brand-center { display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; line-height: 1; gap: 2px; }
 .brand-center .lotus { width: 24px; height: 15px; color: var(--gold); }
 .brand-center .lotus svg { width: 100%; height: 100%; display: block; }
-.brand-center .mark { font-family: var(--font-display); font-weight: 400; font-size: 25px; color: var(--maroon); letter-spacing: .5px; }
-.brand-center .mark .accent { color: var(--rose-gold); }
+.brand-center .mark { font-family: var(--font-display); font-weight: var(--dw); font-stretch: var(--ds);  font-size: 25px; color: var(--maroon); letter-spacing: .5px; }
+.brand-center .mark .accent { color: var(--maroon); }
 .brand-center .tag { font-size: 8.5px; color: var(--gold); font-weight: 500; }
 
 /* page-title variant (e.g. "All Sarees") */
-.header-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; color: var(--maroon); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-title { font-family: var(--font-display); font-weight: var(--dw); font-stretch: var(--ds); font-size: 1.5rem;  color: var(--maroon); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* right-side plain label (e.g. "Secure Checkout") */
 .header-note { display: inline-flex; align-items: center; gap: 6px; color: var(--maroon); font-size: 13px; font-weight: 500; white-space: nowrap; padding-right: 4px; }
@@ -187,21 +191,21 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; color: var(
 
 .icon-btn {
     position: relative;
-    width: 42px; height: 42px;
+    width: 38px; height: 38px;
     display: grid; place-items: center;
     border-radius: 50%;
     color: var(--maroon);
     transition: background .18s ease, transform .18s ease;
 }
 .icon-btn:hover { background: var(--soft-pink); }
-.icon-btn svg { width: 21px; height: 21px; }
+.icon-btn svg { width: 20px; height: 20px; }
 
 .badge-count {
     position: absolute; top: 2px; right: 2px;
     min-width: 17px; height: 17px; padding: 0 4px;
     background: var(--rose-gold); color: #fff;
     font-size: 10px; font-weight: 600;
-    border-radius: 2px;
+    border-radius: 9px;
     display: grid; place-items: center;
     border: 2px solid var(--cream);
     transform: scale(0);
@@ -209,25 +213,17 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; color: var(
 }
 .badge-count.show { transform: scale(1); }
 
-/* maroon account app-bar variant */
-.site-header--maroon { background: var(--maroon); border-bottom-color: var(--maroon-dark); }
-.site-header--maroon .brand-center .mark { color: #fff; }
-.site-header--maroon .brand-center .mark .accent { color: var(--gold-soft); }
-.site-header--maroon .brand-center .tag,
-.site-header--maroon .brand-center .lotus { color: var(--gold-soft); }
-.site-header--maroon .icon-btn { color: #E1EAE6; }
-.site-header--maroon .icon-btn:hover { background: rgba(255,255,255,.12); }
-.bell-dot { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--rose-gold); border: 2px solid var(--maroon); }
+.bell-dot { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--rose-gold); border: 2px solid #fff; }
 
 /* prominent search bar under header (home / search) */
 .header-search { background: var(--cream); border-bottom: 1px solid var(--line); }
 .header-search .container { padding-block: 10px; }
-.search-field { display: flex; align-items: center; gap: 10px; width: 100%; background: #fff; border: 1px solid var(--gold-soft); border-radius: 2px; padding: 11px 16px; box-shadow: var(--shadow-sm); color: var(--muted); }
-.search-field svg { width: 18px; height: 18px; color: var(--rose-gold); flex: 0 0 auto; }
+.search-field { display: flex; align-items: center; gap: 10px; width: 100%; background: #fff; border: 1px solid var(--gold-soft); border-radius: 5px; padding: 11px 16px; box-shadow: var(--shadow-sm); color: var(--muted); }
+.search-field svg { width: 18px; height: 18px; color: var(--maroon); flex: 0 0 auto; }
 .search-field input { border: none; background: none; outline: none; flex: 1; font-size: 14.5px; color: var(--ink); }
 .search-field input::placeholder { color: var(--muted); }
 .search-field { transition: border-color .2s, box-shadow .2s; }
-.search-field:focus-within { border-color: var(--rose-gold); box-shadow: var(--ring); }
+.search-field:focus-within { border-color: var(--maroon); box-shadow: var(--ring); }
 
 /* Text boxes that sit inside a styled pill (search bars, newsletter email, phone number, pincode / notify-me):
    the pill shows the focus look, so the box inside gets no second ring, no browser ✕ / search styling
@@ -249,7 +245,6 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
     .desktop-nav { display: flex; align-items: center; gap: 26px; flex: 1 1 0; justify-content: center; }
     .desktop-nav a { font-size: 14px; font-weight: 500; color: var(--ink); position: relative; padding: 4px 0; }
     .desktop-nav a:hover, .desktop-nav a.active { color: var(--maroon); }
-    .desktop-nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--rose-gold); border-radius: 2px; }
     .header-right { flex: 0 0 auto; }
 }
 
@@ -257,13 +252,13 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
    Hamburger + search/wishlist/cart/profile are reachable via the bottom nav bar. */
 @media (max-width: 899.98px) {
     /* wishlist / cart / profile live in the bottom bar on phones (no search icon in the header) */
-    .site-header:not(.site-header--maroon) .header-right .icon-btn { display: none !important; }
+    .site-header .header-right .icon-btn { display: none !important; }
 }
 
 /* back button variant used on inner pages */
 .page-subhead {
     position: sticky; top: var(--header-h); z-index: 50;
-    background: rgba(242,247,245,.92);
+    background: rgba(248, 241, 246,.92);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
     display: flex; align-items: center; gap: 10px;
@@ -293,13 +288,13 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .bottom-nav a.active { color: var(--maroon); }
 .bottom-nav a.active::before {
     content: ""; position: absolute; top: -1px; width: 26px; height: 3px;
-    background: var(--rose-gold); border-radius: 2px;
+    background: var(--maroon); border-radius: 5px;
 }
 .bottom-nav .nav-badge {
     position: absolute; top: 0; right: 50%; margin-right: -18px;
     min-width: 15px; height: 15px; padding: 0 3px;
     background: var(--rose-gold); color: #fff; font-size: 9px; font-weight: 600;
-    border-radius: 2px; display: none; place-items: center;
+    border-radius: 8px; display: none; place-items: center;
 }
 .bottom-nav .nav-badge.show { display: grid; }
 
@@ -323,7 +318,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 .product-card {
     background: var(--white);
-    border-radius: 4px;
+    border-radius: 5px;
     overflow: hidden;
     box-shadow: var(--shadow-sm);
     border: 1px solid var(--line);
@@ -343,41 +338,41 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .pc-badges { position: absolute; top: 9px; left: 9px; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .pc-badge {
     font-size: 10px; font-weight: 700; letter-spacing: .04em;
-    line-height: 1; color: #fff; padding: 4px 8px; border-radius: 2px; white-space: nowrap;
+    line-height: 1; color: #fff; padding: 4px 8px; border-radius: 5px; white-space: nowrap;
     box-shadow: 0 3px 8px rgba(0,0,0,.16);
 }
 .pc-badge--new { background: #12864E; }
-.pc-badge--out { background: rgba(13,34,28,.82); text-transform: none; letter-spacing: .01em; }
+.pc-badge--out { background: rgba(21, 15, 19,.82); text-transform: none; letter-spacing: .01em; }
 .pc-badge--off { background: var(--rose-gold); }
 
 /* ---------- wishlist heart ---------- */
 .wish-btn {
     position: absolute; top: 8px; right: 8px; z-index: 3;
-    width: 38px; height: 38px; border-radius: 3px;
+    width: 38px; height: 38px; border-radius: 5px;
     background: rgba(255,255,255,.92);
     display: grid; place-items: center;
-    color: var(--rose-gold);
+    color: var(--maroon);
     box-shadow: 0 3px 10px rgba(0,0,0,.12);
     transition: transform .18s ease, background .18s ease, color .18s ease;
 }
 .wish-btn:hover { transform: scale(1.08); }
 .wish-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; }
 .wish-btn .ic-heart { transition: fill .18s ease; }
-.wish-btn.active { color: #E52F78; }
-.wish-btn.active .ic-heart { fill: #E52F78; stroke: #E52F78; }
+.wish-btn.active { color: #4A1E40; }
+.wish-btn.active .ic-heart { fill: #4A1E40; stroke: #4A1E40; }
 .wish-btn .ic-x { stroke: var(--maroon); }
 
 /* ---------- floating add-to-cart pill (overlaps image bottom) ---------- */
 .pc-add {
     position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 3;
     display: flex; align-items: center; justify-content: center; gap: 7px;
-    height: 40px; padding: 0 12px; border-radius: 3px; cursor: pointer;
+    height: 40px; padding: 0 12px; border-radius: 5px; cursor: pointer;
     background: var(--maroon);
     color: #fff; font-family: var(--font-body); font-size: 13px; font-weight: 600;
-    box-shadow: 0 6px 16px rgba(17,74,58,.28);
+    box-shadow: 0 6px 16px rgba(34, 25, 31,.28);
     transition: transform .18s ease, box-shadow .18s ease;
 }
-.pc-add:hover { transform: translateY(-1px); box-shadow: 0 9px 20px rgba(17,74,58,.34); }
+.pc-add:hover { transform: translateY(-1px); box-shadow: 0 9px 20px rgba(34, 25, 31,.34); }
 .pc-add:active { transform: translateY(0); }
 .pc-add .pc-add-ico { display: inline-flex; }
 .pc-add svg { width: 17px; height: 17px; }
@@ -408,22 +403,22 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .price-mrp { display: block; margin-top: 1px; font-size: 12px; color: var(--muted); text-decoration: line-through; white-space: nowrap; }
 
 .pc-rating { display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
-.pc-rating svg { width: 12px; height: 12px; fill: #F0A429; }
+.pc-rating svg { width: 12px; height: 12px; fill: #C2954F; }
 .pc-rating b { color: var(--ink); font-weight: 600; font-size: 12px; }
 
 /* Low-stock nudge (listing / search) */
-.stock-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 2px; width: fit-content; }
+.stock-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 5px; width: fit-content; }
 .stock-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .stock-pill.ok  { background: #E7F4EC; color: #1E874B; }
 .stock-pill.low { background: #FDE9EC; color: #C0384B; }
-.stock-pill.out { background: #E9ECEB; color: #678075; }
+.stock-pill.out { background: #EEE7EC; color: #71666E; }
 
 /* card footer row: small wish/remove button + add-to-cart (listing/wishlist) */
 .card-actions { display: flex; align-items: stretch; gap: 8px; margin-top: 4px; }
 .card-actions .btn { flex: 1; padding: 9px; font-size: 13px; }
 .card-mini {
     flex: 0 0 auto; width: 42px; border-radius: var(--radius-sm);
-    border: 1.5px solid var(--rose-gold); color: var(--rose-gold);
+    border: 1.5px solid var(--maroon); color: var(--maroon);
     display: grid; place-items: center; background: #fff;
     transition: background .18s ease, color .18s ease;
 }
@@ -442,20 +437,20 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 }
 .toast {
     background: var(--maroon); color: #fff;
-    padding: 11px 18px; border-radius: 2px;
-    font-size: 13.5px; box-shadow: var(--shadow-lg);
+    padding: 10px 16px; border-radius: 5px;
+    font-size: 13px; box-shadow: var(--shadow-lg);
     display: flex; align-items: center; gap: 8px;
     opacity: 0; transform: translateY(12px);
     transition: opacity .25s ease, transform .25s ease;
 }
 .toast.show { opacity: 1; transform: translateY(0); }
-.toast.gold { background: var(--rose-gold); color: #fff; }
+.toast.gold { background: var(--maroon); color: #fff; }
 
 /* ---------- Floating WhatsApp ---------- */
 .wa-float {
     position: fixed; right: 16px; bottom: calc(var(--bottomnav-h) + 16px + env(safe-area-inset-bottom,0px));
     z-index: 70;
-    width: 54px; height: 54px; border-radius: 50%;
+    width: 48px; height: 48px; border-radius: 50%;
     background: #25D366; color: #fff;
     display: grid; place-items: center;
     box-shadow: 0 8px 24px rgba(37,211,102,.45);
@@ -471,7 +466,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 /* ---------- Footer ---------- */
 .site-footer {
     background: var(--maroon-dark);
-    color: #E1EAE6;
+    color: #EAE1E7;
     margin-top: 40px;
     padding: 40px 0 28px;
 }
@@ -480,7 +475,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 18px; margin-top: 22px; }
 @media (min-width: 720px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
 .footer-grid h4 { color: var(--gold-soft); font-size: 1.05rem; margin-bottom: 10px; font-family: var(--font-body); font-weight: 600; letter-spacing: .04em; }
-.footer-grid a, .footer-grid p { color: #D2DDD8; font-size: 13.5px; display: block; margin-bottom: 7px; opacity: .85; }
+.footer-grid a, .footer-grid p { color: #DDD2DA; font-size: 13.5px; display: block; margin-bottom: 7px; opacity: .85; }
 .footer-grid a:hover { opacity: 1; color: #fff; }
 .footer-bottom { text-align: center; margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); font-size: 12.5px; opacity: .75; }
 
@@ -508,13 +503,13 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 }
 
 /* ---------- Empty state ---------- */
-.empty-state { text-align: center; padding: 60px 20px; }
-.empty-state .emoji { font-size: 46px; color: var(--rose-gold); }
-.empty-state h3 { font-size: 1.5rem; margin: 12px 0 6px; }
+.empty-state { text-align: center; padding: 44px 20px; }
+.empty-state .emoji { font-size: 46px; color: var(--maroon); }
+.empty-state h3 { font-size: 20px; margin: 10px 0 4px; }
 .empty-state p { color: var(--muted); margin-bottom: 18px; }
 
 /* ---------- Reveal animation ---------- */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal { opacity: 0; transform: translateY(10px); transition: opacity .4s ease, transform .4s ease; }
 .reveal.in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -531,7 +526,8 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 html { touch-action: manipulation; }   /* no double-tap zoom (the site does not zoom — see assets/js/no-zoom.js) */
 
 /* nothing may push the page sideways (sliding reveals start off to the side) */
-.site-main { overflow-x: clip; }
+/* short pages push the footer to the bottom of the screen */
+.site-main { overflow-x: clip; min-height: calc(100vh - 330px); }
 
-/* Rozha One has no italic; accents are set by colour */
+/* headings are never italic; accents are set by colour */
 em { font-style: normal; }

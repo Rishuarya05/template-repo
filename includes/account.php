@@ -128,7 +128,7 @@ function send_password_reset_email(array $user): array {
     $link = abs_url('profile/reset-password.php?token=' . $raw);
     $html = mail_layout(
         'Reset your password',
-        '<p>Hello ' . e($user['full_name'] ?: 'there') . ',</p><p>We received a request to reset your ' . e(store_name()) . ' password. This link works once and expires in 60 minutes.</p><p style="color:#678075;font-size:13px;">If you didn\'t ask for this, you can ignore this email — your password stays the same.</p>',
+        '<p>Hello ' . e($user['full_name'] ?: 'there') . ',</p><p>We received a request to reset your ' . e(store_name()) . ' password. This link works once and expires in 60 minutes.</p><p style="color:#71666E;font-size:13px;">If you didn\'t ask for this, you can ignore this email — your password stays the same.</p>',
         'Choose a new password', $link
     );
     return ['sent' => send_mail($user['email'], (string)$user['full_name'], 'Reset your ' . store_name() . ' password', $html), 'link' => $link];
@@ -191,7 +191,7 @@ function send_order_status_email(int $orderId, string $headline, string $message
         $s->execute([$orderId]);
         $o = $s->fetch();
         if (!$o || empty($o['email'])) { return; }
-        $html = mail_layout($headline, '<p>Hello ' . e($o['full_name']) . ',</p>' . $messageHtml . '<p style="color:#678075;font-size:13px;">Order ' . e($o['order_number']) . '</p>',
+        $html = mail_layout($headline, '<p>Hello ' . e($o['full_name']) . ',</p>' . $messageHtml . '<p style="color:#71666E;font-size:13px;">Order ' . e($o['order_number']) . '</p>',
             'View my order', abs_url('orders/track-order.php?order=' . rawurlencode($o['order_number'])));
         send_mail($o['email'], (string)$o['full_name'], $headline . ' — order ' . $o['order_number'], $html);
     } catch (Throwable $e) {
@@ -219,14 +219,14 @@ function send_order_emails(int $orderId): void {
         $it->execute([$orderId]);
         $rows = '';
         foreach ($it->fetchAll() as $i) {
-            $rows .= '<tr><td style="padding:8px 0;border-bottom:1px solid #D7E2DD;">' . e($i['product_name']) . ' × ' . (int)$i['quantity'] . '</td>'
-                   . '<td style="padding:8px 0;border-bottom:1px solid #D7E2DD;text-align:right;">' . e(money($i['total_price'])) . '</td></tr>';
+            $rows .= '<tr><td style="padding:8px 0;border-bottom:1px solid #E1D8DE;">' . e($i['product_name']) . ' × ' . (int)$i['quantity'] . '</td>'
+                   . '<td style="padding:8px 0;border-bottom:1px solid #E1D8DE;text-align:right;">' . e(money($i['total_price'])) . '</td></tr>';
         }
         $cod   = ($o['gateway'] ?? '') === 'cod';
         $table = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;margin:16px 0;">' . $rows
-               . '<tr><td style="padding:8px 0;color:#678075;">Shipping</td><td style="padding:8px 0;text-align:right;color:#678075;">' . ((float)$o['shipping_charge'] > 0 ? e(money($o['shipping_charge'])) : 'FREE') . '</td></tr>'
-               . '<tr><td style="padding:10px 0;font-weight:bold;color:#114A3A;">' . ($cod ? 'To pay on delivery' : 'Total paid') . '</td><td style="padding:10px 0;text-align:right;font-weight:bold;color:#114A3A;">' . e(money($o['total_amount'])) . '</td></tr></table>';
-        $addr  = '<p style="font-size:13.5px;color:#0E261F;"><b>Delivering to</b><br>' . e($o['ship_name']) . ' · ' . e($o['ship_phone']) . '<br>'
+               . '<tr><td style="padding:8px 0;color:#71666E;">Shipping</td><td style="padding:8px 0;text-align:right;color:#71666E;">' . ((float)$o['shipping_charge'] > 0 ? e(money($o['shipping_charge'])) : 'FREE') . '</td></tr>'
+               . '<tr><td style="padding:10px 0;font-weight:bold;color:#22191F;">' . ($cod ? 'To pay on delivery' : 'Total paid') . '</td><td style="padding:10px 0;text-align:right;font-weight:bold;color:#22191F;">' . e(money($o['total_amount'])) . '</td></tr></table>';
+        $addr  = '<p style="font-size:13.5px;color:#2B1F28;"><b>Delivering to</b><br>' . e($o['ship_name']) . ' · ' . e($o['ship_phone']) . '<br>'
                . e($o['address_line1']) . '<br>' . e($o['city']) . ', ' . e($o['state']) . ' — ' . e($o['pincode']) . '</p>';
 
         if (!empty($o['customer_email'])) {

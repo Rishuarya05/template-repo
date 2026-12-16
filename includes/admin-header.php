@@ -78,11 +78,11 @@ $navGroups = [
 $navHints = [
     'dashboard' => 'Today at a glance — sales, orders to ship, what needs you',
     'products' => 'Edit, restock, hide or bulk-update sarees', 'add' => 'Publish a new saree with photos',
-    'categories' => 'The saree shelf on the homepage and the Sarees menu',
+    'categories' => '“Find your kind of saree” on the homepage and the Sarees menu',
     'orders' => 'Pack, ship, print slips, cancel', 'payments' => 'Online and Cash-on-Delivery payments',
     'shipments' => 'Couriers, tracking numbers, delivery', 'returns' => 'Approve returns, mark refunds',
     'customers' => 'Profiles, order history, block / unblock', 'reviews' => 'Publish or reject customer reviews',
-    'enquiries' => 'Messages from the Contact page', 'banners' => 'Homepage hero slides and the offer ticket',
+    'enquiries' => 'Messages from the Contact page', 'banners' => 'Homepage hero slides and the offer card',
     'homepage' => 'House Favourites, occasions, The Wedding Trunk, videos',
     'coupons' => 'Discount codes for checkout', 'subscribers' => 'Newsletter list and CSV download',
     'automation' => 'Reminders, auto-cancel, stock alerts, activity log', 'launch' => 'Everything to finish before going live, plus backup', 'settings' => 'Store details, shipping, payment, password',
@@ -106,13 +106,13 @@ $cmdAction('upload', 'Add tracking numbers in bulk (courier CSV)', 'order, couri
 $cmdAction('upload', 'Update prices & stock from a spreadsheet', 'Export, edit in Excel, import back', 'admin/products/manage-products.php?import=1', 'csv excel bulk stock price import');
 $cmdAction('download', 'Export orders to CSV', 'Opens in Excel / Google Sheets', 'admin/orders/export.php', 'download excel report');
 $cmdAction('download', 'Export the catalogue to CSV', 'All sarees with price and stock', 'admin/products/export.php', 'download products excel');
-$cmdAction('coupons', 'Create a promo code', 'It also appears on the homepage offer ticket', 'admin/coupons/index.php', 'discount sale offer coupon');
-$cmdAction('banners', 'Change the homepage banner', 'Hero slides and the offer ticket', 'admin/banners/manage-banners.php', 'hero slider image');
+$cmdAction('coupons', 'Create a promo code', 'It also appears on the homepage offer card', 'admin/coupons/index.php', 'discount sale offer coupon');
+$cmdAction('banners', 'Change the homepage banner', 'Hero slides and the offer card', 'admin/banners/manage-banners.php', 'hero slider image');
 $cmdAction('homepage', 'Choose the House Favourites', 'Homepage sections → Choose myself', 'admin/homepage/index.php#sec-best', 'featured best seller pick select manual');
 $cmdAction('homepage', 'Choose the “Where are you wearing it?” categories', 'Homepage sections', 'admin/homepage/index.php#sec-occasion', 'occasion tiles mosaic category');
 $cmdAction('homepage', 'Choose the sarees in The Wedding Trunk', 'Homepage sections', 'admin/homepage/index.php#sec-bridal', 'bridal wedding trousseau');
 $cmdAction('homepage', 'Add a video to the homepage', 'Watch it move: a saree video with a Shop button', 'admin/homepage/videos.php', 'video reel instagram facebook youtube shop clip upload');
-$cmdAction('categories', 'Add or edit a category', 'With its photo for the homepage shelf', 'admin/categories/manage-categories.php', 'collection');
+$cmdAction('categories', 'Add or edit a category', 'With its photo for the homepage', 'admin/categories/manage-categories.php', 'collection');
 $cmdAction('alert', 'Low-stock sarees', 'At or below your low-stock line', 'admin/products/manage-products.php?filter=low', 'restock inventory');
 $cmdAction('products', 'Sold-out sarees', 'Showing "Notify me" on the store', 'admin/products/manage-products.php?filter=out', 'out of stock');
 $cmdAction('reviews', 'Reviews waiting for approval', $pendingReviews . ' pending', 'admin/reviews/index.php', 'moderate publish');
@@ -139,7 +139,7 @@ $cmdHelp('How do I mark an order delivered?', 'Open the order → "Next step: Ma
 $cmdHelp('How do I refund a customer?', 'Returns & refunds → Approve → refund (Razorpay button on the order, or bank/UPI for COD) → Mark refunded.', 'admin/returns/index.php', 'money back return');
 $cmdHelp('How do I change stock or prices quickly?', 'Products → edit stock in the row, or tick sarees → Set / Add stock or Price ±%, or Import CSV.', 'admin/products/manage-products.php', 'inventory');
 $cmdHelp('How do I hide a saree from the store?', 'Products → switch "On store" off (or tick many → Hide).', 'admin/products/manage-products.php', 'disable remove');
-$cmdHelp('How do I run a sale?', 'Promo codes → create a code. It shows in the homepage offer ticket automatically.', 'admin/coupons/index.php', 'discount offer');
+$cmdHelp('How do I run a sale?', 'Promo codes → create a code. It shows in the homepage offer card automatically.', 'admin/coupons/index.php', 'discount offer');
 $cmdHelp('How do I change the homepage banner?', 'Banners → New banner → Homepage hero slider, add a photo and link.', 'admin/banners/manage-banners.php', 'hero');
 $cmdHelp('How do I choose which sarees the homepage shows?', 'Homepage sections → pick "Choose myself" → search and add sarees → Save.', 'admin/homepage/index.php', 'best sellers featured bridal occasion');
 $cmdHelp('How do I change my store\'s name?', 'Settings → Website → Store name → type it → Save the name.', 'admin/settings/website-settings.php#store-name', 'brand rename shop');
@@ -154,13 +154,13 @@ $pageIcon = $admin_active === 'add' ? 'add' : ($admin_active ?: 'dashboard');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
     <script src="<?= asset('js/no-zoom.js') ?>" defer></script>
-    <meta name="theme-color" content="#09261E">
+    <meta name="theme-color" content="#FFFFFF">
     <meta name="robots" content="noindex, nofollow">
     <meta name="csrf" content="<?= e(csrf_token()) ?>">
     <title><?= e($admin_title) ?> — <?= e(store_name()) ?> Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..700&family=Rozha+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Gilda+Display&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= asset('css/main.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/admin.css') ?>">
     <script>window.AG_BASE = "<?= e(rtrim(BASE_URL, '/')) ?>"; window.AG_IMG = <?php $ip = image_preset(); echo json_encode(['max' => $ip['max'], 'q' => $ip['q'] / 100]); ?>; try { if (localStorage.getItem('xy_admin_rail') === '1' && matchMedia('(min-width:1100px)').matches) document.documentElement.classList.add('rail'); } catch (e) {}</script>
@@ -210,7 +210,7 @@ $pageIcon = $admin_active === 'add' ? 'add' : ($admin_active ?: 'dashboard');
                 <div class="tc-menu">
                     <a href="<?= url('admin/products/add-product.php') ?>"><span class="tc-ic"><?= aico('add', 18) ?></span><span><b>New saree</b><small>Details, photos, price &amp; stock</small></span></a>
                     <a href="<?= url('admin/coupons/index.php') ?>"><span class="tc-ic"><?= aico('coupons', 18) ?></span><span><b>Promo code</b><small>A discount for checkout</small></span></a>
-                    <a href="<?= url('admin/banners/manage-banners.php') ?>"><span class="tc-ic"><?= aico('banners', 18) ?></span><span><b>Homepage banner</b><small>Hero slide or offer ticket</small></span></a>
+                    <a href="<?= url('admin/banners/manage-banners.php') ?>"><span class="tc-ic"><?= aico('banners', 18) ?></span><span><b>Homepage banner</b><small>Hero slide or offer card</small></span></a>
                     <a href="<?= url('admin/categories/manage-categories.php') ?>"><span class="tc-ic"><?= aico('categories', 18) ?></span><span><b>Category</b><small>With its photo</small></span></a>
                     <a href="<?= url('admin/orders/print.php?type=slip&scope=to_ship') ?>" target="_blank" rel="noopener"><span class="tc-ic"><?= aico('invoice', 18) ?></span><span><b>Packing slips</b><small>For every order waiting to ship</small></span></a>
                 </div>

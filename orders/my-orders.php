@@ -48,7 +48,7 @@ function shipment_pill(?string $status): array {
 $page_title = 'My Orders — ' . store_name();
 $page_css   = [url('orders/my-orders.css')];
 $active_nav    = 'orders';
-$header_variant = 'maroon';
+$header_variant = 'default';
 require_once __DIR__ . '/../includes/header.php';
 
 $ph_title   = 'My';
